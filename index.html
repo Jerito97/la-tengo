@@ -60,6 +60,7 @@ input{width:100%;min-height:50px;font-size:17px;border:1px solid #6b6356;border-
 .tema{text-align:center;overflow-wrap:anywhere}.tema b{display:block;font-size:27px;line-height:1.12}.tema span{font-size:18px}
 .lista label{display:flex;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid #857c6d;padding:5px 0;cursor:pointer}
 .lista input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--naranja);box-shadow:none}.lista small{display:block;font-size:14px}.lista label>span{flex:1}
+.lista h2{margin:22px 0 2px;padding-bottom:4px;border-bottom:2px solid #211a15}.lista h2:first-child{margin-top:4px}.lista h2 small{font-size:14px;font-weight:500}
 #aviso{position:fixed;z-index:3;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:484px;margin:auto;background:#2b1509;color:var(--ambar);border-radius:8px;padding:14px;font-weight:500;text-align:center;box-shadow:0 0 0 3px #b8b1a2,0 6px 16px #000a}
 @media(max-height:720px){.panel{gap:10px;padding:22px 16px}#disco{width:min(100%,38dvh)}}
 @media(prefers-reduced-motion:reduce){#giro,#giro2,.aguja{animation:none}.brazo{transition:none}.aguja{transform:rotate(-22deg)}}
@@ -81,13 +82,6 @@ Lamento boliviano|Enanitos Verdes
 La flor más bella|Los Auténticos Decadentes
 Loco (Tu forma de ser)|Los Auténticos Decadentes
 Corazón|Los Auténticos Decadentes
-La mano de Dios|Rodrigo
-Soy cordobés|Rodrigo
-Fuego y pasión|Rodrigo
-No me arrepiento de este amor|Gilda
-Fuiste|Gilda
-La ventanita|Sombras
-Nunca me faltes|Antonio Ríos
 Color esperanza|Diego Torres
 La camisa negra|Juanes
 Muchachos, ahora nos volvimos a ilusionar|La Mosca
@@ -117,11 +111,6 @@ Un osito de peluche de Taiwán|Los Auténticos Decadentes
 Mal bicho|Los Fabulosos Cadillacs
 Yo te avisé|Los Fabulosos Cadillacs
 Tirá para arriba|Miguel Mateos
-Ocho cuarenta|Rodrigo
-Lo mejor del amor|Rodrigo
-Corazón valiente|Gilda
-Paisaje|Gilda
-Bombón asesino|Los Palmeras
 Tan enamorados|Ricardo Montaner
 La cima del cielo|Ricardo Montaner
 La incondicional|Luis Miguel
@@ -228,7 +217,6 @@ She Don't Give a FO|Duki
 La Jumpa|Arcángel
 Quevedo: Bzrp Music Sessions, Vol. 52|Bizarrap
 Shakira: Bzrp Music Sessions, Vol. 53|Bizarrap
-Un finde|Big One
 Mi gente|J Balvin
 La bebe|Yng Lvcas
 Miénteme|TINI
@@ -288,7 +276,6 @@ Shake It Off|Taylor Swift`]};
 const GENEROS={
  'Clásicos del rock nacional':'Soda Stereo|Luis Alberto Spinetta|Los Abuelos de la Nada|Charly García|Serú Girán|Sui Generis|Almendra|Los Gatos|León Gieco|Virus|Sumo|Patricio Rey y sus Redonditos de Ricota|Miguel Mateos',
  'Rock y pop nacional':'Andrés Calamaro|Los Rodríguez|Los Fabulosos Cadillacs|Fito Páez|Enanitos Verdes|Los Auténticos Decadentes|Gustavo Cerati|Diego Torres|La Mosca|Tan Biónica|Miranda!',
- 'Cumbia y cuarteto':'Rodrigo|Gilda|Sombras|Antonio Ríos|Los Palmeras|Big One',
  'Clásicos en español':'Sandro|Roberto Carlos|Joan Manuel Serrat|Camilo Sesto|Raphael|Julio Iglesias|Nino Bravo|Mocedades|José José|Mercedes Sosa',
  'Pop latino':'Juanes|Ricky Martin|Los del Río|Carlos Vives|Ricardo Montaner|Luis Miguel|Maná|Santana|Shakira|Celia Cruz|Elvis Crespo|Aventura|Julieta Venegas|Fito & Fitipaldis|La Oreja de Van Gogh|Romeo Santos|Enrique Iglesias|Marc Anthony|Sebastián Yatra|Luis Fonsi',
  'Reggaetón y urbano':'Daddy Yankee|Don Omar|Bad Bunny|Karol G|Duki|Arcángel|Bizarrap|J Balvin|Yng Lvcas|TINI|Tiago PZK|Wisin & Yandel|Calle 13|Maluma|ROSALÍA|Rauw Alejandro|Rochy RD',
@@ -438,7 +425,9 @@ function inicio(){
   <button class="liso" data-a="lista">Ver las ${nl()} canciones del combo</button><div style="margin-top:auto">${vus}</div>`)}
 let filtro='';
 function filas(){const f=plano(filtro),b=base().filter(c=>!f||plano(c.t+' '+c.a).includes(f));
-  return b.sort((x,y)=>x.t.localeCompare(y.t,'es')).map(c=>`<label><input type="checkbox" data-c="${esc(id(c))}" ${fuera.has(id(c))?'':'checked'}><span><b>${esc(c.t)}</b><small>${esc(c.a)} · ${esc(genero(c))}</small></span>${mias.includes(c)?`<button data-a="borra" data-i="${mias.indexOf(c)}">Borrar</button>`:''}</label>`).join('')||'<p>No hay ninguna con ese nombre.</p>'}
+  const gs=[...Object.keys(GENEROS),'Variado'];b.forEach(c=>gs.includes(genero(c))||gs.push(genero(c)));
+  return gs.map(g=>{const l=b.filter(c=>genero(c)===g).sort((x,y)=>x.t.localeCompare(y.t,'es'));if(!l.length)return'';
+   return`<h2>${esc(g)} <small>${l.filter(c=>!fuera.has(id(c))).length} de ${l.length} activas</small></h2>`+l.map(c=>`<label><input type="checkbox" data-c="${esc(id(c))}" ${fuera.has(id(c))?'':'checked'}><span><b>${esc(c.t)}</b><small>${esc(c.a)} · ${esc(genero(c))}</small></span>${mias.includes(c)?`<button data-a="borra" data-i="${mias.indexOf(c)}">Borrar</button>`:''}</label>`).join('')}).join('')||'<p>No hay ninguna con ese nombre.</p>'}
 function lista(){
   marco(`<button data-a="inicio" style="align-self:start">Volver</button><h1>Canciones</h1><p>Destildá las que nadie va a conocer. Ojo: acá se ven todos los temas.</p>
   <div class="blq"><h2>Agregar una</h2><input id="nt" placeholder="Tema" aria-label="Tema"><input id="na" placeholder="Artista" aria-label="Artista"><select id="ng" aria-label="Género">${[...Object.keys(GENEROS),'Variado'].map(g=>`<option>${g}</option>`).join('')}</select><button data-a="agrega">Buscar y agregar</button></div>
@@ -492,7 +481,7 @@ const AC={
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(b.closest('label'))e.preventDefault();AC[b.dataset.a](b.dataset.i)}});
 app.addEventListener('input',e=>{const x=e.target;if(x.dataset.eq){cfg.equipos[x.dataset.eq]=x.value;graba('cfg',cfg)}if(x.id==='ron'){cfg.rondas=+x.value;$('#nr').textContent=txtRondas();graba('cfg',cfg)}if(x.id==='fil'){filtro=x.value;$('#filas').innerHTML=filas()}});
-app.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){e.target.checked?fuera.delete(c):fuera.add(c);graba('fuera',[...fuera])}});
+app.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){e.target.checked?fuera.delete(c):fuera.add(c);graba('fuera',[...fuera]);const f=$('#filas'),y=scrollY;f.innerHTML=filas();scrollTo(0,y)}});
 pinta();
 }
 </script></body></html>
