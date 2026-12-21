@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
 <link rel="icon" type="image/png" href="iconos/icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://api.deezer.com"><link rel="preconnect" href="https://itunes.apple.com">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -404,9 +405,19 @@ const base=()=>[...Object.entries(PILAS).flatMap(([p,[,x]])=>x.trim().split('\n'
 
 /* ---------- audio ---------- */
 const A=new Audio();A.preload='auto';
-const para=()=>{clearInterval(tic);A.pause();sonando=false;document.body.classList.remove('suena');const b=$('#ico');if(b)b.innerHTML=ICO.play};
+/* en el celular el navegador no baja el audio hasta el toque: se baja entero antes y suena desde la memoria */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent);
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+const CTX=(()=>{try{const K=window.AudioContext||window.webkitAudioContext;return K&&(!IOS||navigator.audioSession)?new K():null}catch{return null}})();
+let fuente=null;
+const para=()=>{clearInterval(tic);A.pause();if(fuente){fuente.onended=null;try{fuente.stop()}catch{}fuente=null}sonando=false;document.body.classList.remove('suena');const b=$('#ico');if(b)b.innerHTML=ICO.play};
 async function suena(seg){
   para();if(!actual)return;
+  if(actual.ab&&CTX){if(CTX.state!=='running')CTX.resume();
+    const s=CTX.createBufferSource();s.buffer=actual.ab;s.connect(CTX.destination);
+    s.onended=()=>{if(fuente===s){fuente=null;para()}};fuente=s;
+    sonando=true;document.body.classList.add('suena');if($('#ico'))$('#ico').innerHTML=ICO.stop;
+    s.start(0,Math.min(INICIO,actual.ab.duration/2),seg);return}
   let ini=null;
   try{A.currentTime=INICIO}catch{}
   sonando=true;document.body.classList.add('suena');if($('#ico'))$('#ico').innerHTML=ICO.stop;
@@ -434,13 +445,22 @@ function elige(c,l){
     if(!(xa.includes(a)||a.includes(xa)&&xa)||!(xt.includes(t)||t.includes(xt)&&xt))return;
     let p=100-i;if(xt===t)p+=40;if(MALAS.test(x.t+' '+x.d)&&!MALAS.test(c.t))p-=80;if(p>pts){pts=p;mejor=x}});
   return mejor}
+const FUENTES=[
+    async q=>(await jsonp('https://api.deezer.com/search?output=jsonp&limit=15&q='+q)).data.map(x=>({t:x.title,a:x.artist.name,d:x.album.title,url:x.preview,img:x.album.cover_medium})),
+    async q=>(await jsonp('https://itunes.apple.com/search?country=AR&media=music&entity=song&limit=15&term='+q)).results.map(x=>({t:x.trackName,a:x.artistName,d:x.collectionName||'',url:x.previewUrl,img:(x.artworkUrl100||'').replace('100x100','300x300')}))];
+const pide=c=>encodeURIComponent(c.t.replace(/[()]/g,' ')+' '+c.a);
 async function busca(c){
-  const q=encodeURIComponent(c.t.replace(/[()]/g,' ')+' '+c.a);let red=0;
-  const fuentes=[
-    async()=>(await jsonp('https://api.deezer.com/search?output=jsonp&limit=15&q='+q)).data.map(x=>({t:x.title,a:x.artist.name,d:x.album.title,url:x.preview,img:x.album.cover_medium})),
-    async()=>(await jsonp('https://itunes.apple.com/search?country=AR&media=music&entity=song&limit=15&term='+q)).results.map(x=>({t:x.trackName,a:x.artistName,d:x.collectionName||'',url:x.previewUrl,img:(x.artworkUrl100||'').replace('100x100','300x300')}))];
-  for(const f of fuentes){try{const r=elige(c,await f());if(r)return{c,url:r.url,img:r.img}}catch{red++}}
+  let red=0;
+  for(const f of FUENTES){try{const r=elige(c,await f(pide(c)));if(r)return{c,url:r.url,img:r.img}}catch{red++}}
   if(red===2)throw Error('red');return null}
+/* baja el fragmento entero; si Deezer no lo deja bajar, prueba el de iTunes. Si nada anda, queda como antes */
+async function baja(u){const r=await fetch(u,{referrerPolicy:'no-referrer'});if(!r.ok)throw Error(r.status);return{d:await r.arrayBuffer(),t:r.headers.get('content-type')||''}}
+const prepara=r=>r.prep||(r.prep=(async()=>{
+  let b;try{b=await baja(r.url)}catch{try{const x=elige(r.c,await FUENTES[1](pide(r.c)));if(!x)return;b=await baja(x.url)}catch{return}}
+  r.blob=URL.createObjectURL(new Blob([b.d],{type:b.t}));
+  if(CTX)try{r.ab=await new Promise((ok,mal)=>CTX.decodeAudioData(b.d,ok,mal))}catch{}
+  if(actual===r&&!r.ab&&!sonando){A.src=r.blob;A.load()}
+})());
 
 /* ---------- partida ---------- */
 function reparte(){
@@ -477,15 +497,16 @@ function empieza(){
   carga()}
 let proxima=null;
 async function carga(){
-  para();const yo=++cargando;actual=null;espiar=false;A.removeAttribute('src');pinta();
+  para();const yo=++cargando,viejo=actual;actual=null;espiar=false;A.removeAttribute('src');pinta();
   let red=0,nada=0;
   while(J.mazo.length){
     const c=J.mazo[0];let r;
-    try{r=proxima&&proxima.k===id(c)&&Date.now()-proxima.t<4e5?await proxima.pr:await busca(c);if(r instanceof Error)throw r}
+    try{r=proxima&&proxima.k===id(c)&&(Date.now()-proxima.t<4e5||proxima.ok)?await proxima.pr:await busca(c);if(r instanceof Error)throw r}
     catch{proxima=null;if(yo!==cargando)return;if(++red>1){actual=false;return pinta()}continue}
     if(yo!==cargando)return;
-    if(r){actual=r;A.src=r.url;A.load();usadas.add(id(c));graba('usadas',[...usadas]);pinta();
-      const s=J.mazo[1];if(s)proxima={k:id(s),t:Date.now(),pr:busca(s).catch(e=>e)};return}
+    if(r){if(viejo&&viejo.blob&&viejo!==r)URL.revokeObjectURL(viejo.blob);
+      actual=r;A.src=r.blob||r.url;A.load();prepara(r);usadas.add(id(c));graba('usadas',[...usadas]);pinta();
+      const s=J.mazo[1];if(s){const px={k:id(s),t:Date.now()};px.pr=busca(s).then(x=>{if(x)prepara(x).then(()=>px.ok=!!x.blob);return x}).catch(e=>e);proxima=px}return}
     if(++nada>12){actual=false;return pinta()}descarta()}
   J.listo=true;pinta()}
 function otra(){descarta();J.pista=0;J.fin=null;carga()}
