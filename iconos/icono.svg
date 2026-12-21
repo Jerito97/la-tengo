@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<filter id="veta" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .05  0 0 0 0 .02  1.9 0 0 0 -.62"/></filter>
+<radialGradient id="luz" cx=".4" cy=".35" r=".8"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+<radialGradient id="sombra"><stop offset=".85" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="#8a5232"/>
+<rect width="512" height="512" filter="url(#veta)"/>
+<rect width="512" height="512" fill="url(#luz)"/>
+<circle cx="262" cy="268" r="222" fill="url(#sombra)"/>
+<circle cx="256" cy="256" r="200" fill="#141211"/>
+<g fill="none" stroke="#3c3835" stroke-width="1.6">
+<circle cx="256" cy="256" r="190"/><circle cx="256" cy="256" r="176"/><circle cx="256" cy="256" r="162"/><circle cx="256" cy="256" r="148"/><circle cx="256" cy="256" r="134"/><circle cx="256" cy="256" r="120"/><circle cx="256" cy="256" r="106"/><circle cx="256" cy="256" r="92"/>
+</g>
+<g fill="#fff" opacity=".13">
+<path transform="translate(256 256) rotate(-60)" d="M0 0L-47 -192A198 198 0 0 1 47 -192z"/>
+<path transform="translate(256 256) rotate(120)" d="M0 0L-47 -192A198 198 0 0 1 47 -192z"/>
+</g>
+<circle cx="256" cy="256" r="70" fill="#c9542b"/>
+<circle cx="256" cy="256" r="62" fill="none" stroke="#eadfc4" stroke-width="2"/>
+<path d="M256 202a54 54 0 0 1 44 23" fill="none" stroke="#eadfc4" stroke-width="7" stroke-linecap="round"/>
+<circle cx="256" cy="256" r="9" fill="#eadfc4"/>
+</svg>
