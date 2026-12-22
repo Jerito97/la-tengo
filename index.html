@@ -46,7 +46,7 @@ input{width:100%;min-height:50px;font-size:17px;border:1px solid #6b6356;border-
 .vus{display:flex;gap:14px}.vus svg{flex:1;width:50%;border-radius:5px;box-shadow:0 0 0 1px #000,0 2px 5px #0006}
 .aguja{transform-origin:60px 66px;animation:vu 3.4s ease-in-out infinite alternate}.vus svg+svg .aguja{animation-duration:2.6s;animation-delay:-1.3s}
 @keyframes vu{0%{transform:rotate(-40deg)}35%{transform:rotate(-12deg)}55%{transform:rotate(-26deg)}80%{transform:rotate(8deg)}100%{transform:rotate(-18deg)}}
-#disco{position:relative;border:0;background:none;box-shadow:none;padding:0;width:clamp(190px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 493px)*1.06),100%);align-self:center;display:block;opacity:1;border-radius:14px}#disco:active{transform:none}
+#disco{position:relative;border:0;background:none;box-shadow:none;padding:0;width:clamp(190px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--x,493px))*1.06),100%);align-self:center;display:block;opacity:1;border-radius:14px}#disco:active{transform:none}
 #disco svg{display:block;width:100%;overflow:visible}#disco .capa{position:absolute;inset:0}
 #giro{animation:g 1.8s linear infinite paused;transform-origin:44.375% 50%;will-change:transform}.suena #giro{animation-play-state:running}@keyframes g{to{transform:rotate(1turn)}}
 .brazo{transform:translate(284px,50px) rotate(-3deg);transition:transform .35s}.suena .brazo{transform:translate(284px,50px) rotate(var(--g))}
@@ -58,7 +58,7 @@ input{width:100%;min-height:50px;font-size:17px;border:1px solid #6b6356;border-
 #ron::-moz-range-thumb{width:30px;height:50px;border-radius:5px;border:1px solid #4b443a;background:linear-gradient(90deg,#8f8778,#f6f3ec 25%,#bdb5a6 46%,#2a231c 47% 53%,#d9d3c6 54%,#f3efe6 78%,#857c6d)}
 .esc{position:relative;height:34px;margin-top:-14px}.esc span{position:absolute;transform:translateX(-50%);font-size:14px;padding-top:12px}.esc span::before{content:"";position:absolute;left:50%;top:0;height:9px;border-left:1.5px solid}
 .rayas{position:absolute;inset:0 15px auto;height:6px;background:repeating-linear-gradient(90deg,#211a15 0 1px,#0000 1px calc(100%/29))}
-.tapa{border:0!important;background:none!important;box-shadow:none!important;padding:0;position:relative;align-self:center;width:min(82%,40dvh);aspect-ratio:1/1.32}
+.tapa{border:0!important;background:none!important;box-shadow:none!important;padding:0;position:relative;align-self:center;width:clamp(150px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 463px)/1.32),82%);aspect-ratio:1/1.32}
 .vin{position:absolute;top:0;left:4%;width:92%;aspect-ratio:1;animation:sale .7s cubic-bezier(.2,.8,.3,1) .15s backwards}.vin svg{position:absolute;inset:0;width:100%}@keyframes sale{from{transform:translateY(33%)}}.tapa .arte{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:1;border-radius:3px;overflow:hidden;background:conic-gradient(from 45deg at 40% 45%,#d96a48 0 90deg,#e3b341 0 180deg,#2f7f86 0 270deg,#efe2c3 0);box-shadow:0 5px 14px #0008}
 .arte img{width:100%;height:100%;object-fit:cover;display:block}.arte::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0000 61%,#fff5 62% 62.6%,#0000 63.5%);box-shadow:inset 0 0 0 2px #fff4,inset 0 0 22px #5b36167a}
 #giro2{animation:g 1.8s linear infinite paused;transform-origin:50% 50%}.suena #giro2{animation-play-state:running}
@@ -71,6 +71,9 @@ summary h2{flex:1;line-height:1.25}summary small{display:block;font-size:14px;fo
 .lista .todo{min-height:44px;padding:6px 0;text-align:right;min-width:92px;font-size:15px}
 .sono{list-style:none;margin:0;padding:0}.sono li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #a79e8d;line-height:1.25}.sono small{display:block;font-size:14px}.sono li>span+span{text-align:right;flex:none;max-width:42%;overflow-wrap:anywhere;font-size:15px}
 .gano{text-align:center;margin:6px 0}.gano p{font-size:20px;font-weight:500}.gano h1{overflow-wrap:anywhere;text-wrap:balance}
+.gen{display:flex;align-items:center;gap:12px;text-align:left}.gen span:nth-of-type(1){flex:1}.gen i{width:20px;height:20px;flex:none;border-radius:50%;border:3px solid #8b8375;background:radial-gradient(circle at 35% 30%,#a58d62,#4d3816)}
+.gen[aria-pressed=true] i{background:radial-gradient(circle at 45% 40%,#fff6cf,#ffb23c 55%,#e87a12);box-shadow:0 0 10px 2px #ffa53daa}.gen[aria-pressed=false]{color:#6a6053;font-weight:500;background:linear-gradient(#d3cdbf,#c6bfb0)}
+.quieto .vin,.quieto .marc .gana b{animation:none}
 .chico button{font-size:14px;padding:6px 4px;line-height:1.2}
 #aviso{pointer-events:none;position:fixed;z-index:3;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:484px;margin:auto;background:#2b1509;color:var(--ambar);border-radius:8px;padding:14px;font-weight:500;text-align:center;box-shadow:0 0 0 3px #b8b1a2,0 6px 16px #000a}
 @media(max-height:720px){.panel{gap:11px;padding:22px 16px}}
@@ -408,7 +411,7 @@ const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('latengo.'+k))??d}c
 const graba=(k,v)=>{try{localStorage.setItem('latengo.'+k,JSON.stringify(v))}catch{}};
 const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mias=lee('mias',[]), fuera=new Set(lee('fuera',[])), usadas=new Set(lee('usadas',[]));
-const cfg=lee('cfg',{equipos:['Equipo 1','Equipo 2'],rondas:10});if(cfg.equipos.join()==='Los grandes,Los chicos')cfg.equipos=['Equipo 1','Equipo 2'];cfg.modo=cfg.modo==='turnos'?'turnos':'duelo';cfg.rondas=Math.max(1,Math.min(30,cfg.rondas|0||10));
+const cfg=lee('cfg',{equipos:['Equipo 1','Equipo 2'],rondas:10});if(cfg.equipos.join()==='Los grandes,Los chicos')cfg.equipos=['Equipo 1','Equipo 2'];cfg.modo=cfg.modo==='turnos'?'turnos':'duelo';cfg.sin=Array.isArray(cfg.sin)?cfg.sin:[];cfg.rondas=Math.max(1,Math.min(30,cfg.rondas|0||10));
 let J=lee('juego',null), actual=null, cargando=0, espiar=false, sonando=false, tic=0;
 const id=c=>c.t+'|'+c.a;
 const base=()=>[...Object.entries(PILAS).flatMap(([p,[,x]])=>x.trim().split('\n').map(l=>{const[t,a]=l.split('|');return{t,a,p}})),...mias];
@@ -491,8 +494,9 @@ const prepara=r=>r.prep||(r.prep=(async()=>{
 })());
 
 /* ---------- partida ---------- */
+const activa=c=>!fuera.has(id(c))&&!cfg.sin.includes(genero(c));
 function reparte(){
-  const hay=base().filter(c=>!fuera.has(id(c)));
+  const hay=base().filter(activa);
   const turnos=cfg.modo==='turnos',nec=cfg.rondas*(turnos?cfg.equipos.length:1);
   let libres=hay.filter(c=>!usadas.has(id(c)));
   if(libres.length<nec){hay.forEach(c=>usadas.delete(id(c)));graba('usadas',[...usadas]);libres=hay}
@@ -514,18 +518,27 @@ function porTurnos(libres,n){
     saca(niv[0]||l,g)}
   return m}
 /* saca el tema actual; por turnos entra otro parecido en su lugar para no correr los turnos */
+const porTurno=()=>J.modo==='turnos'&&!J.des;
+const repuestos=()=>{const no=new Set([...J.mazo.map(id),...(J.his||[]).map(id)]);return mezcla(base().filter(c=>activa(c)&&!no.has(id(c))))};
 function descarta(){
-  const x=J.mazo.shift();if(J.modo!=='turnos')return;
-  const en=new Set(J.mazo.map(id)),l=mezcla(base().filter(c=>!fuera.has(id(c))&&!en.has(id(c))&&id(c)!==id(x)));
+  const l=porTurno()?repuestos():[],x=J.mazo.shift();if(!porTurno())return;
   const nue=l.filter(c=>!usadas.has(id(c))),f=y=>y.find(c=>genero(c)===x.cat&&c.p===x.p)||y.find(c=>genero(c)===x.cat);
   const c=f(nue)||f(l)||nue[0]||l[0];if(c)J.mazo.unshift({...c,cat:x.cat})}
+/* cada equipo tiene un comodín por partida: cambiar la canción */
+let eligeCom=false;
+const tieneCom=i=>(J.eq[i].c??1)>0;
+function usaCom(i){
+  eligeCom=false;if(!tieneCom(i))return;
+  if(porTurno()?!repuestos().length:J.mazo.length<=J.tot-J.r){pinta();return avisa('No quedan más canciones para cambiar.')}
+  J.eq[i].c=0;otra();avisa(J.eq[i].n+' usó su comodín.')}
 function empieza(){
-  const m=reparte();if(!m.length)return avisa('No hay canciones activas. Prendé alguna en la lista.');
-  J={eq:cfg.equipos.map((e,i)=>({n:e.trim()||'Equipo '+(i+1),p:0})),mazo:m,modo:cfg.modo,r:0,his:[],tot:cfg.modo==='turnos'?m.length:Math.min(cfg.rondas,m.length),pista:0,fin:null,listo:false};
+  const m=reparte();if(!m.length)return avisa('No hay canciones suficientes. Sumá géneros o prendé más en la lista.');
+  J={eq:cfg.equipos.map((e,i)=>({n:e.trim()||'Equipo '+(i+1),p:0,c:1})),mazo:m,modo:cfg.modo,r:0,his:[],tot:cfg.modo==='turnos'?m.length:Math.min(cfg.rondas,m.length),pista:0,fin:null,listo:false};
+  const nr=cfg.modo==='turnos'?J.tot/J.eq.length:J.tot;if(nr<cfg.rondas)avisa(`Con estas canciones alcanza para ${nr} ${nr===1?'ronda':'rondas'}.`);
   carga()}
 let proxima=null;
 async function carga(){
-  para();despierta();const yo=++cargando,viejo=actual;actual=null;espiar=false;A.removeAttribute('src');pinta();
+  para();despierta();const yo=++cargando,viejo=actual;actual=null;eligeCom=false;espiar=false;A.removeAttribute('src');pinta();
   let red=0,nada=0;
   while(J.mazo.length){
     const c=J.mazo[0];let r;
@@ -537,10 +550,22 @@ async function carga(){
       const s=J.mazo[1];if(s){const px={k:id(s),t:Date.now()};px.pr=busca(s).then(x=>{if(x)prepara(x).then(()=>px.ok=!!x.blob);return x}).catch(e=>e);proxima=px}return}
     if(++nada>12){actual=false;return pinta()}descarta()}
   J.listo=true;pinta()}
-function otra(){descarta();J.pista=0;J.fin=null;carga()}
+function otra(){descarta();J.pista=0;J.fin=null;J.robo=false;carga()}
 const anota=()=>{const c=J.mazo[0];if(c&&J.fin)(J.his||=[]).push({t:c.t,a:c.a,q:J.fin.q,v:J.fin.v})};
-function sigue(){anota();J.r++;if(J.r>=J.tot){para();J.listo=true;pinta()}else{J.mazo.shift();J.pista=0;J.fin=null;carga()}}
-function cierra(i){J.fin={q:i,v:i<0?0:SEGS.length-J.pista};if(i>=0)J.eq[i].p+=J.fin.v;pinta();suena(28)}
+function sigue(){
+  anota();const gano=J.fin.q>=0;J.r++;
+  if(J.des?gano:J.r>=J.tot){para();J.fin=null;J.listo=true;pinta()}else{J.mazo.shift();J.pista=0;J.fin=null;J.robo=false;carga()}}
+/* la última ronda vale doble; el robo y el desempate valen un punto */
+const doble=()=>!J.des&&J.r>=J.tot-(J.modo==='turnos'?J.eq.length:1);
+const valor=()=>J.des?1:(J.robo?1:SEGS.length-J.pista)*(doble()?2:1);
+const punteros=()=>{const m=Math.max(...J.eq.map(e=>e.p));return J.eq.map((e,i)=>i).filter(i=>J.eq[i].p===m)};
+function cierra(i){eligeCom=false;J.fin={q:i,v:i<0?0:valor()};if(i>=0)J.eq[i].p+=J.fin.v;pinta();suena(28)}
+/* un punto más si también dijeron el artista */
+function artista(){const f=J.fin,x=doble()?2:1;f.art=!f.art;const d=f.art?x:-x;f.v+=d;J.eq[f.q].p+=d;pinta();app.firstChild.classList.add('quieto')}
+function desempata(){
+  J.mazo=[];const e=punteros(),l=repuestos(),nue=l.filter(c=>!usadas.has(id(c)));let m=[...nue,...l.filter(c=>usadas.has(id(c)))];
+  if(!m.length)m=mezcla(base().filter(activa));if(!m.length)return avisa('No hay canciones activas para desempatar.');
+  Object.assign(J,{des:e,mazo:m.slice(0,30),pista:0,fin:null,robo:false,listo:false});vista='juego';carga();scrollTo(0,0)}
 let av=0;function avisa(t){const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(av);av=setTimeout(()=>a.hidden=true,3200)}
 
 /* ---------- pantallas ---------- */
@@ -565,19 +590,26 @@ const chapa=`<span class="vin"><svg viewBox="0 0 200 200" aria-hidden="true"><ci
 const vu=`<svg viewBox="0 0 120 62" aria-hidden="true"><rect width="120" height="62" fill="#1b140e"/><rect x="5" y="5" width="110" height="52" rx="2" fill="#f3d596"/><ellipse cx="60" cy="60" rx="52" ry="42" fill="#fff0c0" opacity=".8"/><path d="M19 34A52 52 0 0 1 78 17" fill="none" stroke="#211a15" stroke-width="1.5"/><path d="M78 17A52 52 0 0 1 101 34" fill="none" stroke="#c4331a" stroke-width="3.5"/>
 ${[-48,-36,-24,-12,0,12,24,36,48].map(a=>`<path transform="rotate(${a} 60 66)" d="M60 14V20" stroke="${a>18?'#c4331a':'#211a15'}" stroke-width="1.4"/>`).join('')}<text x="60" y="43" text-anchor="middle" font-size="10" font-family="Roboto,sans-serif" fill="#211a15">VU</text><g class="aguja"><path d="M60 66V17" stroke="#211a15" stroke-width="1.4"/></g><path d="M47 57a13 10 0 0 1 26 0z" fill="#1b140e"/></svg>`;
 const vus=`<div class="vus">${vu}${vu}</div>`;
-const nl=()=>base().filter(c=>!fuera.has(id(c))).length;
+const nl=()=>base().filter(activa).length;
+const generos=()=>[...new Set([...Object.keys(GENEROS),...base().map(genero)])].map(g=>({g,k:delGenero(g).filter(c=>!fuera.has(id(c))).length}));
+const txtGen=()=>{const l=generos().filter(x=>x.k),s=l.filter(x=>!cfg.sin.includes(x.g));return s.length===l.length?'todos':s.length===1?s[0].g:s.length?s.length+' de '+l.length:'ninguno'};
+function elegir(){
+  marco(`<h1>Géneros</h1><p style="text-align:center">Tocá los que quieras que suenen.</p>
+  <div class="blq">${generos().filter(x=>x.k).map(({g,k})=>{const s=!cfg.sin.includes(g);return`<button class="gen" data-a="genero" data-i="${esc(g)}" aria-pressed="${s}"><i></i><span>${esc(g)}</span><span>${k}</span></button>`}).join('')}</div>
+  <div class="par"><button data-a="todosg">Todos</button><button data-a="nadag">Ninguno</button></div>
+  <button class="go" data-a="inicio" ${nl()?'':'disabled'}>${nl()?`Listo: ${nl()} canciones`:'Elegí al menos uno'}</button>`)}
 const txtRondas=()=>`Rondas: ${cfg.rondas}`+(cfg.modo==='turnos'?` (${cfg.rondas*cfg.equipos.length} canciones)`:'');
 function inicio(){
   marco(`${vus}<h1>¡La tengo!</h1>
   <div class="blq">${cfg.equipos.map((e,i)=>`<div class="par"><input id="eq${i}" data-eq="${i}" aria-label="Nombre del equipo ${i+1}" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="${esc(e)}">${cfg.equipos.length>2?`<button data-a="saca" data-i="${i}" style="flex:none" aria-label="Sacar equipo ${i+1}">Sacar</button>`:''}</div>`).join('')}
   ${cfg.equipos.length<6?'<button class="liso" style="min-height:44px;margin:-8px 0" data-a="suma">Agregar equipo</button>':''}</div>
   <div class="blq" style="gap:10px"><div class="par">${[['duelo','Enfrentamiento'],['turnos','Por turnos']].map(([k,t])=>`<button data-a="modo" data-i="${k}" aria-pressed="${cfg.modo===k}" class="${cfg.modo===k?'on':''}">${t}</button>`).join('')}</div>
-  <p style="text-align:center;font-size:15px">${cfg.modo==='turnos'?'Cada equipo adivina solo. En cada ronda, a todos les toca el mismo género.':'Suena para todos. El primer equipo que la saca se lleva los puntos.'}</p></div>
+  <p style="text-align:center;font-size:15px">${cfg.modo==='turnos'?'Cada equipo adivina solo y todos juegan el mismo género. Si no la saca, los demás se la pueden robar.':'Suena para todos. El primer equipo que la saca se lleva los puntos.'}</p></div>
   <div><h2 style="text-align:center"><output id="nr" for="ron">${txtRondas()}</output></h2>
   <input type="range" id="ron" min="1" max="30" value="${cfg.rondas}" aria-label="Cantidad de rondas">
   <div class="esc" aria-hidden="true"><div class="rayas"></div>${[1,10,20,30].map(v=>`<span style="left:calc(15px + (100% - 30px)*${(v-1)/29})">${v}</span>`).join('')}</div></div>
-  ${J&&!J.listo?`<button class="go" data-a="retoma">Seguir la partida (ronda ${J.modo==='turnos'?(J.r/J.eq.length|0)+1:J.r+1})</button><button data-a="empieza">Empezar una nueva</button>`:'<button class="go" data-a="empieza">Empezar</button>'}
-  <button class="liso" data-a="lista">Ver las ${nl()} canciones del combo</button>`)}
+  ${J&&!J.listo?`<button class="go" data-a="retoma">Seguir la partida (${J.des?'desempate':'ronda '+(J.modo==='turnos'?(J.r/J.eq.length|0)+1:J.r+1)})</button><button data-a="empieza">Empezar una nueva</button>`:'<button class="go" data-a="empieza">Empezar</button>'}
+  <div class="par"><button data-a="elegir">Géneros: ${esc(txtGen())}</button><button data-a="lista">Ver canciones</button></div>`)}
 let filtro='';
 function filas(){const f=plano(filtro),b=base().filter(c=>!f||plano(c.t+' '+c.a).includes(f));
   const gs=[...Object.keys(GENEROS),'Variado'];b.forEach(c=>gs.includes(genero(c))||gs.push(genero(c)));
@@ -596,42 +628,49 @@ function lista(){
 const pts=v=>v+(v===1?' punto':' puntos');
 const tabla=()=>`<div class="marc" style="grid-template-columns:repeat(${J.eq.length===4?2:Math.min(J.eq.length,3)},1fr)">${J.eq.map((e,i)=>`<span class="${J.fin&&J.fin.q===i&&J.fin.v?'gana':''}">${esc(e.n)}<b>${e.p}</b></span>`).join('')}</div>`;
 function juego(){
-  const c=actual&&actual.c,v=SEGS.length-J.pista,T=J.modo==='turnos',n=J.eq.length,q=T?J.r%n:-1,cat=T?J.mazo[0]?.cat:'';
-  const ronda=T?`Ronda ${(J.r/n|0)+1} de ${J.tot/n|0}`:`Ronda ${J.r+1} de ${J.tot}`;
-  if(J.fin)return marco(`<div class="disp"><span class="gr">${J.fin.q<0?(T?esc(J.eq[q].n)+': 0 puntos':'Nadie la sacó'):`${esc(J.eq[J.fin.q].n)}: ${pts(J.fin.v)}`}</span>${tabla()}</div>
+  const c=actual&&actual.c,v=valor(),T=porTurno(),n=J.eq.length,q=T?J.r%n:-1,cat=T?J.mazo[0]?.cat:'',R=T&&J.robo,x2=doble(),no=actual?'':'disabled';
+  const ronda=J.des?'Desempate':(T?`Ronda ${(J.r/n|0)+1} de ${J.tot/n|0}`:`Ronda ${J.r+1} de ${J.tot}`)+(x2?' · Vale doble':'');
+  if(J.fin){const f=J.fin,g=f.q>=0?esc(J.eq[f.q].n):'',ult=J.des?f.q>=0:J.r+1>=J.tot;
+   return marco(`<div class="disp"><span class="gr">${!g?'Nadie la sacó':R?`¡Robo de ${g}! ${pts(f.v)}`:`${g}: ${pts(f.v)}`}</span>${tabla()}</div>
    <button class="tapa" data-a="play" aria-label="Reproducir o parar">${chapa}<span class="arte">${actual?.img?`<img alt="Tapa del disco" src="${esc(actual.img)}" onerror="this.remove()">`:''}</span></button>
    <div class="tema"><b>${esc(c?.t||'')}</b><span>${esc(c?.a||'')}</span></div>
-   <button class="go" style="margin-top:auto" data-a="sigue">${J.r+1>=J.tot?'Ver el resultado':T?'Turno de '+esc(J.eq[(q+1)%n].n):'Siguiente canción'}</button><button class="liso" data-a="corrige">Me equivoqué, volver atrás</button>`);
-  marco(`<div class="disp">${T?`<span class="info">${ronda} · ${esc(cat)}</span><span class="gr">Turno de ${esc(J.eq[q].n)}</span>`:`<span class="info">${ronda}</span>`}${tabla()}</div>
-  <button id="disco" data-a="play" ${actual?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
+   ${g&&!J.des?`<button data-a="artista" aria-pressed="${!!f.art}" class="${f.art?'on':''}" style="margin-top:auto">${f.art?'Artista sumado':'También dijeron el artista'}: +${x2?2:1}</button>`:''}
+   <button class="go" ${g&&!J.des?'':'style="margin-top:auto"'} data-a="sigue">${ult?'Ver el resultado':T?'Turno de '+esc(J.eq[(q+1)%n].n):J.des?'Otra para desempatar':'Siguiente canción'}</button><button class="liso" data-a="corrige">Me equivoqué, volver atrás</button>`)}
+  const quienes=J.eq.map((e,i)=>i).filter(i=>eligeCom?tieneCom(i)&&(!T||i===q):J.des?J.des.includes(i):T?(R?i!==q:i===q):true);
+  const hayCom=!J.des&&!R&&(T?tieneCom(q):J.eq.some((e,i)=>tieneCom(i)));
+  marco(`<div class="disp">${T?`<span class="info">${ronda} · ${esc(cat)}</span><span class="gr">${R?'¿Quién la roba?':'Turno de '+esc(J.eq[q].n)}</span>`:`<span class="info">${ronda}</span>`}${tabla()}</div>
+  <button id="disco" ${T?'style="--x:523px"':''} data-a="play" ${actual?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
   (actual===false?`<p style="text-align:center;font-weight:500">No pude conectarme al catálogo de música. Si lo abriste desde la vista previa del chat, ahí la música no funciona: abrilo en el navegador.</p><button class="go" data-a="reintenta">Probar de nuevo</button>`:
   `<div class="leds" role="img" aria-label="Pista ${J.pista+1} de 5">${SEGS.map((x,i)=>`<div class="${i<J.pista?'ya':i===J.pista?'hoy':''}"><i></i>${x} s</div>`).join('')}</div>
-   <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
-   <div class="eqs">${T?`<button data-a="gano" data-i="${q}" ${actual?'':'disabled'}>¡La sacaron!</button>`:J.eq.map((e,i)=>`<button data-a="gano" data-i="${i}" ${actual?'':'disabled'}>${esc(e.n)}</button>`).join('')}</div>
-   <button class="go" data-a="mas" ${actual?'':'disabled'}>${T?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:'mostrar la respuesta'}</button>
-   <div class="par chico"><button data-a="espia" ${actual?'':'disabled'}>${espiar?'Tapar respuesta':'Ver respuesta'}</button><button data-a="otra" ${actual?'':'disabled'}>Cambiar canción</button><button data-a="salir">Salir</button></div>`)+
+   <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:eligeCom?(T?'¿Usan el comodín para cambiar la canción?':'¿Quién usa su comodín y cambia la canción?'):R?`El primero que la saca se lleva ${pts(v)}`:J.des?'El primero que la saca gana':T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
+   <div class="eqs">${quienes.map(i=>`<button data-a="${eligeCom?'usacom':'gano'}" data-i="${i}" ${no}>${T&&eligeCom?'Cambiar la canción':T&&!R?'¡La sacaron!':esc(J.eq[i].n)}</button>`).join('')}</div>
+   ${eligeCom?'<button class="go" data-a="comodin">No usar comodín</button>':`<button class="go" data-a="mas" ${no}>${T&&!R?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:T&&!R?'que la roben':'mostrar la respuesta'}</button>`}
+   <div class="par chico"><button data-a="espia" ${no}>${espiar?'Tapar respuesta':'Ver respuesta'}</button>${R?'<button data-a="noroba">Volver al turno</button>':J.des?'':`<button data-a="comodin" ${actual&&hayCom?'':'disabled'}>${hayCom?'Comodín: otro tema':'Comodín usado'}</button>`}<button data-a="salir">Salir</button></div>`)+
   (actual===false?'<button class="liso" data-a="salir">Salir de la partida</button>':''))}
 function final(){
   duerme();const o=[...J.eq].sort((a,b)=>b.p-a.p),emp=o.filter(e=>e.p===o[0].p),h=J.his||[];
   marco(`${vus}<div class="gano">${emp.length>1?`<h1>¡Empate!</h1><p>${emp.map(e=>esc(e.n)).join(' y ')}</p>`:`<p>Ganó</p><h1>${esc(o[0].n)}</h1>`}</div>
   <div class="disp" style="display:grid;gap:8px;padding:14px 18px">${o.map(e=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:22px"><span style="overflow-wrap:anywhere">${esc(e.n)}</span><b style="font-size:34px;line-height:1.1;font-weight:500">${e.p}</b></div>`).join('')}</div>
-  <button class="go" data-a="empieza">Revancha</button><button data-a="inicio">Cambiar equipos</button>
+  ${emp.length>1?'<button class="go" data-a="desempata">Jugar el desempate</button><button data-a="empieza">Revancha</button>':'<button class="go" data-a="empieza">Revancha</button>'}<button data-a="inicio">Cambiar equipos</button>
   ${h.length?`<h2 style="margin-top:8px">Lo que sonó</h2><ul class="sono">${h.map(x=>`<li><span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span><span>${x.q<0?'Nadie':esc(J.eq[x.q].n)+'<br>'+pts(x.v)}</span></li>`).join('')}</ul>`:''}`)}
 let vista='inicio';
-function pinta(){if(vista==='juego')graba('juego',J);({inicio,lista,juego:()=>J.listo?final():juego()})[vista]();
+function pinta(){if(vista==='juego')graba('juego',J);({inicio,lista,elegir,juego:()=>J.listo?final():juego()})[vista]();
   if(sonando&&$('#ico'))$('#ico').innerHTML=ICO.stop;if(avance)anillo()}
 const va=v=>{vista=v;pinta();scrollTo(0,0)};
 const guarda=()=>{graba('cfg',cfg);const y=scrollY;pinta();scrollTo(0,y)};
 const AC={
  empieza(){vista='juego';empieza();if(!J||!J.mazo.length)va('inicio');scrollTo(0,0)},
- retoma(){vista='juego';if(J.fin){anota();J.r++;J.mazo.shift();J.fin=null;J.pista=0;if(J.r>=J.tot){J.listo=true;return pinta()}}carga()},
+ retoma(){vista='juego';J.fin?sigue():carga()},
  inicio(){para();va('inicio')},salir(){para();duerme();cargando++;va('inicio')},lista(){va('lista')},
  suma(){let k=1;while(cfg.equipos.includes('Equipo '+k))k++;cfg.equipos.push('Equipo '+k);guarda()},saca(i){cfg.equipos.splice(i,1);guarda()},
  modo(i){cfg.modo=i;guarda()},
  play(){sonando?para():suena(J.fin?28:SEGS[J.pista])},
- mas(){if(J.pista<4){J.pista++;pinta();suena(SEGS[J.pista])}else cierra(-1)},
+ mas(){if(J.pista<4){J.pista++;pinta();suena(SEGS[J.pista])}else if(porTurno()&&!J.robo){J.robo=true;eligeCom=false;pinta()}else cierra(-1)},
  gano(i){cierra(+i)},corrige(){para();if(J.fin.q>=0)J.eq[J.fin.q].p-=J.fin.v;J.fin=null;pinta()},
- sigue,otra,reintenta:carga,espia(){espiar=!espiar;pinta()},
+ sigue,artista,desempata,reintenta:carga,noroba(){J.robo=false;pinta()},
+ comodin(){eligeCom=!eligeCom;pinta()},usacom(i){usaCom(+i)},
+ elegir(){va('elegir')},genero(g){cfg.sin.includes(g)?cfg.sin.splice(cfg.sin.indexOf(g),1):cfg.sin.push(g);guarda()},
+ todosg(){cfg.sin=[];guarda()},nadag(){cfg.sin=generos().map(x=>x.g);guarda()},espia(){espiar=!espiar;pinta()},
  async agrega(){const t=$('#nt').value.trim(),a=$('#na').value.trim();if(!t||!a)return avisa('Poné el tema y el artista.');
   const c={t,a,p:'todos',g:$('#ng').value};if(base().some(x=>plano(id(x))===plano(id(c))))return avisa('Esa ya está en la lista.');
   avisa('Buscando…');try{if(!await busca(c))return avisa('No la encontré. Revisá cómo está escrito.')}catch{return avisa('Sin conexión, probá de nuevo.')}
