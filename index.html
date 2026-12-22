@@ -706,5 +706,13 @@ app.addEventListener('input',e=>{const x=e.target;if(x.dataset.eq){cfg.equipos[x
 app.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){e.target.checked?fuera.delete(c):fuera.add(c);graba('fuera',[...fuera]);cuenta()}});
 app.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g&&!filtro)e.target.open?abiertos.add(g):abiertos.delete(g)},true);
 pinta();
+/* el celular guarda la versión vieja: si hay una más nueva publicada, la abre (solo desde el inicio, nunca en una partida) */
+const CODIGO=[document.currentScript.textContent,$('style').textContent];
+async function actualiza(){
+  if(vista!=='inicio'||document.hidden||Date.now()-(+sessionStorage.getItem('latengo.v')||0)<3e5)return;
+  try{const r=await fetch('./?t='+Date.now(),{cache:'no-store'}),h=await r.text();
+    if(!r.ok||!h.includes('data-a="empieza"')||CODIGO.every(x=>h.includes(x))||vista!=='inicio'||document.activeElement?.tagName==='INPUT')return;
+    sessionStorage.setItem('latengo.v',Date.now());location.replace('./?v='+Date.now())}catch{}}
+document.addEventListener('visibilitychange',actualiza);actualiza();
 }
 </script></body></html>
