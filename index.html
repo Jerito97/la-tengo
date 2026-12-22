@@ -74,6 +74,8 @@ summary h2{flex:1;line-height:1.25}summary small{display:block;font-size:14px;fo
 .gen{display:flex;align-items:center;gap:12px;text-align:left}.gen span:nth-of-type(1){flex:1}.gen i{width:20px;height:20px;flex:none;border-radius:50%;border:3px solid #8b8375;background:radial-gradient(circle at 35% 30%,#a58d62,#4d3816)}
 .gen[aria-pressed=true] i{background:radial-gradient(circle at 45% 40%,#fff6cf,#ffb23c 55%,#e87a12);box-shadow:0 0 10px 2px #ffa53daa}.gen[aria-pressed=false]{color:#6a6053;font-weight:500;background:linear-gradient(#d3cdbf,#c6bfb0)}
 .quieto .vin,.quieto .marc .gana b{animation:none}
+.oir{width:42px;min-height:42px;height:42px;flex:none;margin-right:4px;padding:0;border-radius:50%}.oir svg{display:block;width:100%}.oir[data-e=suena]{background:linear-gradient(#ffe0a6,#ffbe62)}.oir[data-e=busca] svg{animation:late .5s ease-in-out infinite alternate}@keyframes late{to{opacity:.25}}
+[hidden]{display:none!important}
 .chico button{font-size:14px;padding:6px 4px;line-height:1.2}
 #aviso{pointer-events:none;position:fixed;z-index:3;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:484px;margin:auto;background:#2b1509;color:var(--ambar);border-radius:8px;padding:14px;font-weight:500;text-align:center;box-shadow:0 0 0 3px #b8b1a2,0 6px 16px #000a}
 @media(max-height:720px){.panel{gap:11px;padding:22px 16px}}
@@ -423,7 +425,7 @@ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.maxTouchPoints>1
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 const CTX=(()=>{try{const K=window.AudioContext||window.webkitAudioContext;return K&&(!IOS||navigator.audioSession)?new K():null}catch{return null}})();
 let fuente=null, bajo=false, espera=0;
-const para=()=>{espera++;clearInterval(tic);A.pause();if(fuente){fuente.onended=null;try{fuente.stop()}catch{}fuente=null}sonando=false;document.body.classList.remove('suena');const b=$('#ico');if(b)b.innerHTML=ICO.play;avance=null;anillo()};
+const para=()=>{espera++;clearInterval(tic);A.pause();if(fuente){fuente.onended=null;try{fuente.stop()}catch{}fuente=null}sonando=false;document.body.classList.remove('suena');const b=$('#ico');if(b)b.innerHTML=ICO.play;avance=null;anillo();oyendo=null;marcaOir()};
 /* anillo alrededor de la etiqueta: cuánto falta del fragmento */
 let avance=null;
 const anillo=()=>{const a=$('#avance');if(!a)return;a.getAnimations?.().forEach(x=>x.cancel());
@@ -493,6 +495,23 @@ const prepara=r=>r.prep||(r.prep=(async()=>{
   if(actual===r&&!r.ab&&!sonando){A.src=r.blob;A.load()}
 })());
 
+/* ---------- escuchar desde la lista ---------- */
+let oyendo=null, oida=null;
+const marcaOir=()=>app.querySelectorAll('[data-a=oir]').forEach(b=>{const e=b.dataset.i===oyendo?(sonando?'suena':'busca'):'';if(b.dataset.e!==e){b.dataset.e=e;b.firstChild.innerHTML=e?ICO.stop:ICO.play}});
+async function oir(k){
+  if(oyendo===k)return para();
+  const c=base().find(x=>id(x)===k);if(!c)return;
+  para();const yo=espera;oyendo=k;marcaOir();
+  if(CTX&&CTX.state!=='running')CTX.resume().catch(()=>{});
+  if(!oida||oida.k!==k||!oida.r.blob&&Date.now()-oida.t>2e5){
+    let r;try{r=await busca(c)}catch{if(yo===espera){para();avisa('Sin conexión, probá de nuevo.')}return}
+    if(yo!==espera)return;
+    if(!r){para();return avisa('No la encontré. En el juego se saltea sola.')}
+    if(oida?.r.blob)URL.revokeObjectURL(oida.r.blob);oida={k,r,t:Date.now()}}
+  const r=oida.r;actual=r;A.src=r.blob||r.url;
+  await Promise.race([prepara(r),new Promise(f=>setTimeout(f,6000))]);if(yo!==espera||vista!=='lista')return;
+  suena(28);oyendo=k;marcaOir()}
+
 /* ---------- partida ---------- */
 const activa=c=>!fuera.has(id(c))&&!cfg.sin.includes(genero(c));
 function reparte(){
@@ -538,7 +557,7 @@ function empieza(){
   carga()}
 let proxima=null;
 async function carga(){
-  para();despierta();const yo=++cargando,viejo=actual;actual=null;eligeCom=false;espiar=false;A.removeAttribute('src');pinta();
+  para();despierta();const yo=++cargando,viejo=actual;actual=null;oida=null;eligeCom=false;espiar=false;A.removeAttribute('src');pinta();
   let red=0,nada=0;
   while(J.mazo.length){
     const c=J.mazo[0];let r;
@@ -614,17 +633,18 @@ let filtro='';
 function filas(){const f=plano(filtro),b=base().filter(c=>!f||plano(c.t+' '+c.a).includes(f));
   const gs=[...Object.keys(GENEROS),'Variado'];b.forEach(c=>gs.includes(genero(c))||gs.push(genero(c)));
   return gs.map(g=>{const l=b.filter(c=>genero(c)===g).sort((x,y)=>x.t.localeCompare(y.t,'es'));if(!l.length)return'';
-   return`<details data-g="${esc(g)}" ${f||abiertos.has(g)?'open':''}><summary><h2>${esc(g)}<small></small></h2><button class="liso todo" data-a="todo" data-i="${esc(g)}"></button></summary>`+l.map(c=>`<label><input type="checkbox" data-c="${esc(id(c))}" ${fuera.has(id(c))?'':'checked'}><span><b>${esc(c.t)}</b><small>${esc(c.a)}</small></span>${mias.includes(c)?`<button data-a="borra" data-i="${mias.indexOf(c)}">Borrar</button>`:''}</label>`).join('')+'</details>'}).join('')||'<p>No hay ninguna con ese nombre.</p>'}
+   return`<details data-g="${esc(g)}" ${f||abiertos.has(g)?'open':''}><summary><h2>${esc(g)}<small></small></h2><button class="liso todo" data-a="todo" data-i="${esc(g)}"></button></summary>`+l.map(c=>`<label><input type="checkbox" data-c="${esc(id(c))}" ${fuera.has(id(c))?'':'checked'}><span><b>${esc(c.t)}</b><small>${esc(c.a)}</small></span><button class="oir" data-a="oir" data-e="" data-i="${esc(id(c))}" aria-label="Escuchar ${esc(c.t)}"><svg viewBox="-22 -22 44 44" aria-hidden="true">${ICO.play}</svg></button>${mias.includes(c)?`<button data-a="borra" data-i="${mias.indexOf(c)}">Borrar</button>`:''}</label>`).join('')+'</details>'}).join('')||'<p>No hay ninguna con ese nombre.</p>'}
 const abiertos=new Set();
 const delGenero=g=>base().filter(c=>genero(c)===g);
 const cuenta=()=>app.querySelectorAll('[data-g]').forEach(d=>{const l=delGenero(d.dataset.g),k=l.filter(c=>!fuera.has(id(c))).length;
-  d.querySelector('summary small').textContent=k===l.length?l.length+' canciones':k?k+' de '+l.length+' canciones':'No suena ninguna';d.querySelector('.todo').textContent=k?'Sacar todas':'Poner todas'});
-const refila=()=>{$('#filas').innerHTML=filas();cuenta()};
+  d.querySelector('summary small').textContent=k===l.length?l.length+' canciones':k?k+' de '+l.length+' canciones':'No suena ninguna';d.querySelector('.todo').textContent=k?'Sacar todas':'Poner todas';const b=$('[data-a=copia]'),q=sacadas().length;if(b){b.disabled=!q&&!mias.length;b.textContent=q?`Copiar ${q===1?'la canción':'las '+q} que saqué`:mias.length?'Copiar las que agregué':'Copiar las que saqué'}});
+const refila=()=>{$('#filas').innerHTML=filas();cuenta();marcaOir()};
+const sacadas=()=>base().map(id).filter(c=>fuera.has(c));
 function lista(){
-  marco(`<button data-a="inicio" style="align-self:start">Volver</button><h1>Canciones</h1><p>Destildá las que nadie va a conocer. Ojo: al abrir un género se ven los temas.</p>
+  marco(`<button data-a="inicio" style="align-self:start">Volver</button><h1>Canciones</h1><p>Escuchalas con el botón de play y destildá las que quieras sacar. Ojo: al abrir un género se ven los temas.</p>
+  <button data-a="copia"></button>
   <input id="fil" type="search" placeholder="Buscar tema o artista" aria-label="Buscar tema o artista" autocomplete="off" value="${esc(filtro)}"><div class="lista" id="filas">${filas()}</div>
-  <div class="blq"><h2>Agregar una canción</h2><input id="nt" placeholder="Tema" aria-label="Tema" autocomplete="off"><input id="na" placeholder="Artista" aria-label="Artista" autocomplete="off"><select id="ng" aria-label="Género">${[...Object.keys(GENEROS),'Variado'].map(g=>`<option>${g}</option>`).join('')}</select><button data-a="agrega">Buscar y agregar</button></div>
-  <button class="liso" data-a="copia">Copiar las que saqué y las que agregué</button>`);cuenta()}
+  <div class="blq"><h2>Agregar una canción</h2><input id="nt" placeholder="Tema" aria-label="Tema" autocomplete="off"><input id="na" placeholder="Artista" aria-label="Artista" autocomplete="off"><select id="ng" aria-label="Género">${[...Object.keys(GENEROS),'Variado'].map(g=>`<option>${g}</option>`).join('')}</select><button data-a="agrega">Buscar y agregar</button></div>`);cuenta()}
 const pts=v=>v+(v===1?' punto':' puntos');
 const tabla=()=>`<div class="marc" style="grid-template-columns:repeat(${J.eq.length===4?2:Math.min(J.eq.length,3)},1fr)">${J.eq.map((e,i)=>`<span class="${J.fin&&J.fin.q===i&&J.fin.v?'gana':''}">${esc(e.n)}<b>${e.p}</b></span>`).join('')}</div>`;
 function juego(){
@@ -667,7 +687,7 @@ const AC={
  play(){sonando?para():suena(J.fin?28:SEGS[J.pista])},
  mas(){if(J.pista<4){J.pista++;pinta();suena(SEGS[J.pista])}else if(porTurno()&&!J.robo){J.robo=true;eligeCom=false;pinta()}else cierra(-1)},
  gano(i){cierra(+i)},corrige(){para();if(J.fin.q>=0)J.eq[J.fin.q].p-=J.fin.v;J.fin=null;pinta()},
- sigue,artista,desempata,reintenta:carga,noroba(){J.robo=false;pinta()},
+ oir,sigue,artista,desempata,reintenta:carga,noroba(){J.robo=false;pinta()},
  comodin(){eligeCom=!eligeCom;pinta()},usacom(i){usaCom(+i)},
  elegir(){va('elegir')},genero(g){cfg.sin.includes(g)?cfg.sin.splice(cfg.sin.indexOf(g),1):cfg.sin.push(g);guarda()},
  todosg(){cfg.sin=[];guarda()},nadag(){cfg.sin=generos().map(x=>x.g);guarda()},espia(){espiar=!espiar;pinta()},
@@ -678,7 +698,7 @@ const AC={
  borra(i){mias.splice(i,1);graba('mias',mias);refila()},
  todo(g){const l=delGenero(g).map(id),saco=l.some(c=>!fuera.has(c));l.forEach(c=>saco?fuera.add(c):fuera.delete(c));graba('fuera',[...fuera]);
   l.forEach(c=>{const x=app.querySelector(`[data-c="${CSS.escape(c)}"]`);if(x)x.checked=!saco});cuenta()},
- async copia(){const t='Saqué:\n'+([...fuera].join('\n')||'ninguna')+'\n\nAgregué:\n'+(mias.map(id).join('\n')||'ninguna');
+ async copia(){const t='Saqué:\n'+(sacadas().join('\n')||'ninguna')+'\n\nAgregué:\n'+(mias.map(id).join('\n')||'ninguna');
   try{await navigator.clipboard.writeText(t);avisa('Copiado. Ya lo podés pegar en el chat.')}catch{avisa('No pude copiar desde este navegador.')}}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(b.closest('label,summary'))e.preventDefault();AC[b.dataset.a](b.dataset.i)}});
