@@ -10,12 +10,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://api.deezer.com"><link rel="preconnect" href="https://itunes.apple.com">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fuentes/roboto.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Paytone One";src:url(fuentes/paytone.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Roboto;font-weight:100 900;src:url(fuentes/roboto.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--tinta:#211a15;--naranja:#b9441f;--ambar:#ffa53d;--alu:#dcd7cb}
 *{box-sizing:border-box;min-width:0}
 html{background:#6f4027}
-body{margin:0;color:var(--tinta);font:16px/1.4 Roboto,system-ui,sans-serif;background:#7a472b url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27500%27%3E%3Cfilter%20id%3D%27f%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.09%20.004%27%20numOctaves%3D%274%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.13%20%200%200%200%200%20.05%20%200%200%200%200%20.02%20%201.9%200%200%200%20-.62%27/%3E%3C/filter%3E%3Crect%20width%3D%27400%27%20height%3D%27500%27%20fill%3D%27%238a5232%27/%3E%3Crect%20width%3D%27400%27%20height%3D%27500%27%20filter%3D%27url%28%23f%29%27/%3E%3C/svg%3E");-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--tinta);font:16px/1.4 Roboto,system-ui,sans-serif;background:#7a472b url(iconos/madera.jpg) 0 0/400px 500px;-webkit-tap-highlight-color:transparent}
 main{max-width:520px;margin:auto;min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));display:flex}
 .panel{flex:1;position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 18px;border-radius:5px;
  background:repeating-linear-gradient(0deg,#ffffff24 0 1px,#0000 1px 2px,#6b604f12 2px 3px,#0000 3px 5px),linear-gradient(115deg,#e9e5da,#d3cdbf 45%,#e6e1d5 70%,#cfc9ba);
@@ -38,13 +40,15 @@ button:focus-visible,input:focus-visible{outline:3px solid #14509b;outline-offse
 input{width:100%;min-height:50px;font-size:17px;border:1px solid #6b6356;border-radius:7px;background:#faf8f1;padding:8px 12px;box-shadow:0 0 0 3px #c6bfb0,0 0 0 4px #7d7567,inset 0 2px 5px #0004}
 .blq{display:grid;gap:15px}
 .disp{background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px),linear-gradient(#2b1509,#3a1c0b);border-radius:6px;padding:10px 12px;color:var(--ambar);text-align:center;text-shadow:0 0 9px #ff7a1aaa;box-shadow:0 0 0 3px #17100b,0 0 0 6px #b8b1a2,0 0 0 7px #7d7567,inset 0 0 14px #000}
-.disp .gr{font-size:25px;line-height:1.2;display:block}.tabla{display:flex;justify-content:space-around;gap:4px 14px;flex-wrap:wrap;font-size:16px}
+.marc{display:grid;gap:6px 10px;margin-top:4px}.marc span{font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.marc b{display:block;font-size:34px;line-height:1.05;font-weight:500;font-variant-numeric:tabular-nums}
+.marc .gana b{animation:prende .28s steps(2,jump-none) 5}@keyframes prende{from{opacity:.15}}
+.info{font-size:15px;display:block}.disp .gr{text-wrap:balance;font-size:24px;line-height:1.2;display:block}
 .vus{display:flex;gap:14px}.vus svg{flex:1;width:50%;border-radius:5px;box-shadow:0 0 0 1px #000,0 2px 5px #0006}
 .aguja{transform-origin:60px 66px;animation:vu 3.4s ease-in-out infinite alternate}.vus svg+svg .aguja{animation-duration:2.6s;animation-delay:-1.3s}
 @keyframes vu{0%{transform:rotate(-40deg)}35%{transform:rotate(-12deg)}55%{transform:rotate(-26deg)}80%{transform:rotate(8deg)}100%{transform:rotate(-18deg)}}
-#disco{border:0;background:none;box-shadow:none;padding:0;width:min(100%,45dvh);align-self:center;display:block;opacity:1;border-radius:14px}#disco:active{transform:none}
-#disco svg{display:block;width:100%;overflow:visible}
-#giro{animation:g 1.8s linear infinite paused;transform-origin:142px 150px}.suena #giro{animation-play-state:running}@keyframes g{to{transform:rotate(1turn)}}
+#disco{position:relative;border:0;background:none;box-shadow:none;padding:0;width:clamp(190px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 493px)*1.06),100%);align-self:center;display:block;opacity:1;border-radius:14px}#disco:active{transform:none}
+#disco svg{display:block;width:100%;overflow:visible}#disco .capa{position:absolute;inset:0}
+#giro{animation:g 1.8s linear infinite paused;transform-origin:44.375% 50%;will-change:transform}.suena #giro{animation-play-state:running}@keyframes g{to{transform:rotate(1turn)}}
 .brazo{transform:translate(284px,50px) rotate(-3deg);transition:transform .35s}.suena .brazo{transform:translate(284px,50px) rotate(var(--g))}
 .leds{display:flex;justify-content:space-around;text-align:center;font-size:15px;font-weight:500}
 .leds i{display:block;width:26px;height:26px;margin:0 auto 3px;border-radius:50%;border:3px solid #8b8375;background:radial-gradient(circle at 35% 30%,#a58d62,#4d3816);box-shadow:0 1px 1px #fff,inset 0 1px 3px #000a}
@@ -55,16 +59,22 @@ input{width:100%;min-height:50px;font-size:17px;border:1px solid #6b6356;border-
 .esc{position:relative;height:34px;margin-top:-14px}.esc span{position:absolute;transform:translateX(-50%);font-size:14px;padding-top:12px}.esc span::before{content:"";position:absolute;left:50%;top:0;height:9px;border-left:1.5px solid}
 .rayas{position:absolute;inset:0 15px auto;height:6px;background:repeating-linear-gradient(90deg,#211a15 0 1px,#0000 1px calc(100%/29))}
 .tapa{border:0!important;background:none!important;box-shadow:none!important;padding:0;position:relative;align-self:center;width:min(82%,40dvh);aspect-ratio:1/1.32}
-.tapa svg{position:absolute;top:0;left:4%;width:92%}.tapa .arte{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:1;border-radius:3px;overflow:hidden;background:conic-gradient(from 45deg at 40% 45%,#d96a48 0 90deg,#e3b341 0 180deg,#2f7f86 0 270deg,#efe2c3 0);box-shadow:0 5px 14px #0008}
+.vin{position:absolute;top:0;left:4%;width:92%;aspect-ratio:1;animation:sale .7s cubic-bezier(.2,.8,.3,1) .15s backwards}.vin svg{position:absolute;inset:0;width:100%}@keyframes sale{from{transform:translateY(33%)}}.tapa .arte{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:1;border-radius:3px;overflow:hidden;background:conic-gradient(from 45deg at 40% 45%,#d96a48 0 90deg,#e3b341 0 180deg,#2f7f86 0 270deg,#efe2c3 0);box-shadow:0 5px 14px #0008}
 .arte img{width:100%;height:100%;object-fit:cover;display:block}.arte::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0000 61%,#fff5 62% 62.6%,#0000 63.5%);box-shadow:inset 0 0 0 2px #fff4,inset 0 0 22px #5b36167a}
-#giro2{animation:g 1.8s linear infinite paused;transform-origin:100px 100px}.suena #giro2{animation-play-state:running}
+#giro2{animation:g 1.8s linear infinite paused;transform-origin:50% 50%}.suena #giro2{animation-play-state:running}
 .tema{text-align:center;overflow-wrap:anywhere}.tema b{display:block;font-size:27px;line-height:1.12}.tema span{font-size:18px}
-.lista label{display:flex;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid #857c6d;padding:5px 0;cursor:pointer}
+.lista label{display:flex;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid #a79e8d;padding:5px 0;cursor:pointer}
 .lista input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--naranja);box-shadow:none}.lista small{display:block;font-size:14px}.lista label>span{flex:1}
-.lista h2{margin:22px 0 2px;padding-bottom:4px;border-bottom:2px solid #211a15}.lista h2:first-child{margin-top:4px}.lista h2 small{font-size:14px;font-weight:500}
-#aviso{position:fixed;z-index:3;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:484px;margin:auto;background:#2b1509;color:var(--ambar);border-radius:8px;padding:14px;font-weight:500;text-align:center;box-shadow:0 0 0 3px #b8b1a2,0 6px 16px #000a}
-@media(max-height:720px){.panel{gap:10px;padding:22px 16px}#disco{width:min(100%,38dvh)}}
-@media(prefers-reduced-motion:reduce){#giro,#giro2,.aguja{animation:none}.brazo{transition:none}.aguja{transform:rotate(-22deg)}}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #6b6356;touch-action:manipulation}summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;flex:none;margin:0 3px;border:solid var(--naranja);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .15s}[open]>summary::before{transform:rotate(45deg)}
+summary h2{flex:1;line-height:1.25}summary small{display:block;font-size:14px;font-weight:400}summary:focus-visible{outline:3px solid #14509b;outline-offset:3px}
+.lista .todo{min-height:44px;padding:6px 0;text-align:right;min-width:92px;font-size:15px}
+.sono{list-style:none;margin:0;padding:0}.sono li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #a79e8d;line-height:1.25}.sono small{display:block;font-size:14px}.sono li>span+span{text-align:right;flex:none;max-width:42%;overflow-wrap:anywhere;font-size:15px}
+.gano{text-align:center;margin:6px 0}.gano p{font-size:20px;font-weight:500}.gano h1{overflow-wrap:anywhere;text-wrap:balance}
+.chico button{font-size:14px;padding:6px 4px;line-height:1.2}
+#aviso{pointer-events:none;position:fixed;z-index:3;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:484px;margin:auto;background:#2b1509;color:var(--ambar);border-radius:8px;padding:14px;font-weight:500;text-align:center;box-shadow:0 0 0 3px #b8b1a2,0 6px 16px #000a}
+@media(max-height:720px){.panel{gap:11px;padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){#giro,#giro2,.aguja,.vin,.marc .gana b{animation:none}.brazo{transition:none}.aguja{transform:rotate(-22deg)}}
 </style></head><body><main id="app"></main><div id="aviso" role="status" hidden></div>
 <script>
 {
@@ -409,20 +419,36 @@ const A=new Audio();A.preload='auto';
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent);
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 const CTX=(()=>{try{const K=window.AudioContext||window.webkitAudioContext;return K&&(!IOS||navigator.audioSession)?new K():null}catch{return null}})();
-let fuente=null;
-const para=()=>{clearInterval(tic);A.pause();if(fuente){fuente.onended=null;try{fuente.stop()}catch{}fuente=null}sonando=false;document.body.classList.remove('suena');const b=$('#ico');if(b)b.innerHTML=ICO.play};
+let fuente=null, bajo=false, espera=0;
+const para=()=>{espera++;clearInterval(tic);A.pause();if(fuente){fuente.onended=null;try{fuente.stop()}catch{}fuente=null}sonando=false;document.body.classList.remove('suena');const b=$('#ico');if(b)b.innerHTML=ICO.play;avance=null;anillo()};
+/* anillo alrededor de la etiqueta: cuánto falta del fragmento */
+let avance=null;
+const anillo=()=>{const a=$('#avance');if(!a)return;a.getAnimations?.().forEach(x=>x.cancel());
+  if(avance&&a.animate)a.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:avance.s*1e3,fill:'forwards'}).currentTime=performance.now()-avance.t};
+const mide=s=>{avance={s,t:performance.now()};anillo()};
+/* que no se apague la pantalla en medio de la partida */
+let luz=null;
+const despierta=async()=>{try{if((!luz||luz.released)&&document.visibilityState==='visible')luz=await navigator.wakeLock?.request('screen')}catch{}};
+const duerme=()=>{luz?.release?.().catch(()=>{});luz=null};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)para();else if(vista==='juego'&&J&&!J.listo)despierta()});
 async function suena(seg){
   para();if(!actual)return;
-  if(actual.ab&&CTX){if(CTX.state!=='running')CTX.resume();
+  if(CTX&&CTX.state!=='running')CTX.resume().catch(()=>{});
+  /* si el toque le gana a la descarga y ya se sabe que se puede bajar, la espera en vez de pedirla otra vez */
+  if(CTX&&bajo&&!actual.ab&&!actual.lista){const x=actual,yo=++espera;sonando=true;if($('#ico'))$('#ico').innerHTML=ICO.stop;
+    await Promise.race([x.prep,new Promise(r=>setTimeout(r,6000))]);if(yo!==espera||actual!==x)return}
+  if(actual.ab&&CTX){
     const s=CTX.createBufferSource();s.buffer=actual.ab;s.connect(CTX.destination);
     s.onended=()=>{if(fuente===s){fuente=null;para()}};fuente=s;
     sonando=true;document.body.classList.add('suena');if($('#ico'))$('#ico').innerHTML=ICO.stop;
-    s.start(0,Math.min(INICIO,actual.ab.duration/2),seg);return}
+    s.start(0,Math.min(INICIO,actual.ab.duration/2),seg);
+    const arranca=()=>{if(fuente===s)mide(seg)};CTX.state==='running'?arranca():CTX.resume().then(arranca,()=>{});
+    setTimeout(()=>{if(fuente===s&&CTX.state!=='running'){para();avisa('No arrancó el audio. Tocá el disco otra vez.')}},1500);return}
   let ini=null;
   try{A.currentTime=INICIO}catch{}
   sonando=true;document.body.classList.add('suena');if($('#ico'))$('#ico').innerHTML=ICO.stop;
   tic=setInterval(()=>{if(A.ended)return para();if(A.paused||A.seeking||A.readyState<3)return;
-    if(ini===null){if(A.currentTime>0)ini=A.currentTime;return}if(A.currentTime-ini>=seg)para()},15);
+    if(ini===null){if(A.currentTime>0){ini=A.currentTime;mide(seg)}return}if(A.currentTime-ini>=seg)para()},15);
   try{await A.play();if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'¿Qué tema es?',artist:'¡La tengo!'})}
   catch(e){if(e.name==='AbortError')return;para();avisa('No arrancó el audio. Tocá el disco otra vez.')}
 }
@@ -446,8 +472,8 @@ function elige(c,l){
     let p=100-i;if(xt===t)p+=40;if(MALAS.test(x.t+' '+x.d)&&!MALAS.test(c.t))p-=80;if(p>pts){pts=p;mejor=x}});
   return mejor}
 const FUENTES=[
-    async q=>(await jsonp('https://api.deezer.com/search?output=jsonp&limit=15&q='+q)).data.map(x=>({t:x.title,a:x.artist.name,d:x.album.title,url:x.preview,img:x.album.cover_medium})),
-    async q=>(await jsonp('https://itunes.apple.com/search?country=AR&media=music&entity=song&limit=15&term='+q)).results.map(x=>({t:x.trackName,a:x.artistName,d:x.collectionName||'',url:x.previewUrl,img:(x.artworkUrl100||'').replace('100x100','300x300')}))];
+    async q=>(await jsonp('https://api.deezer.com/search?output=jsonp&limit=15&q='+q)).data.map(x=>({t:x.title,a:x.artist.name,d:x.album.title,url:x.preview,img:x.album.cover_big||x.album.cover_medium})),
+    async q=>(await jsonp('https://itunes.apple.com/search?country=AR&media=music&entity=song&limit=15&term='+q)).results.map(x=>({t:x.trackName,a:x.artistName,d:x.collectionName||'',url:x.previewUrl,img:(x.artworkUrl100||'').replace('100x100','600x600')}))];
 const pide=c=>encodeURIComponent(c.t.replace(/[()]/g,' ')+' '+c.a);
 async function busca(c){
   let red=0;
@@ -456,9 +482,11 @@ async function busca(c){
 /* baja el fragmento entero; si Deezer no lo deja bajar, prueba el de iTunes. Si nada anda, queda como antes */
 async function baja(u){const r=await fetch(u,{referrerPolicy:'no-referrer'});if(!r.ok)throw Error(r.status);return{d:await r.arrayBuffer(),t:r.headers.get('content-type')||''}}
 const prepara=r=>r.prep||(r.prep=(async()=>{
-  let b;try{b=await baja(r.url)}catch{try{const x=elige(r.c,await FUENTES[1](pide(r.c)));if(!x)return;b=await baja(x.url)}catch{return}}
+  if(r.img)new Image().src=r.img;
+  let b;try{b=await baja(r.url)}catch{try{const x=elige(r.c,await FUENTES[1](pide(r.c)));if(!x)throw 0;b=await baja(x.url)}catch{r.lista=true;return}}
   r.blob=URL.createObjectURL(new Blob([b.d],{type:b.t}));
-  if(CTX)try{r.ab=await new Promise((ok,mal)=>CTX.decodeAudioData(b.d,ok,mal))}catch{}
+  if(CTX)try{r.ab=await new Promise((ok,mal)=>CTX.decodeAudioData(b.d,ok,mal));bajo=true}catch{}
+  r.lista=true;
   if(actual===r&&!r.ab&&!sonando){A.src=r.blob;A.load()}
 })());
 
@@ -493,11 +521,11 @@ function descarta(){
   const c=f(nue)||f(l)||nue[0]||l[0];if(c)J.mazo.unshift({...c,cat:x.cat})}
 function empieza(){
   const m=reparte();if(!m.length)return avisa('No hay canciones activas. Prendé alguna en la lista.');
-  J={eq:cfg.equipos.map((e,i)=>({n:e.trim()||'Equipo '+(i+1),p:0})),mazo:m,modo:cfg.modo,r:0,tot:cfg.modo==='turnos'?m.length:Math.min(cfg.rondas,m.length),pista:0,fin:null,listo:false};
+  J={eq:cfg.equipos.map((e,i)=>({n:e.trim()||'Equipo '+(i+1),p:0})),mazo:m,modo:cfg.modo,r:0,his:[],tot:cfg.modo==='turnos'?m.length:Math.min(cfg.rondas,m.length),pista:0,fin:null,listo:false};
   carga()}
 let proxima=null;
 async function carga(){
-  para();const yo=++cargando,viejo=actual;actual=null;espiar=false;A.removeAttribute('src');pinta();
+  para();despierta();const yo=++cargando,viejo=actual;actual=null;espiar=false;A.removeAttribute('src');pinta();
   let red=0,nada=0;
   while(J.mazo.length){
     const c=J.mazo[0];let r;
@@ -510,7 +538,8 @@ async function carga(){
     if(++nada>12){actual=false;return pinta()}descarta()}
   J.listo=true;pinta()}
 function otra(){descarta();J.pista=0;J.fin=null;carga()}
-function sigue(){J.r++;if(J.r>=J.tot){para();J.listo=true;pinta()}else{J.mazo.shift();J.pista=0;J.fin=null;carga()}}
+const anota=()=>{const c=J.mazo[0];if(c&&J.fin)(J.his||=[]).push({t:c.t,a:c.a,q:J.fin.q,v:J.fin.v})};
+function sigue(){anota();J.r++;if(J.r>=J.tot){para();J.listo=true;pinta()}else{J.mazo.shift();J.pista=0;J.fin=null;carga()}}
 function cierra(i){J.fin={q:i,v:i<0?0:SEGS.length-J.pista};if(i>=0)J.eq[i].p+=J.fin.v;pinta();suena(28)}
 let av=0;function avisa(t){const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(av);av=setTimeout(()=>a.hidden=true,3200)}
 
@@ -523,15 +552,16 @@ const perilla=(x,y,q)=>`<g transform="translate(${x} ${y})"><circle r="${q+2.5}"
 const DEFS='<defs><linearGradient id="met" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a69e90"/><stop offset="1" stop-color="#ece8de"/></linearGradient></defs>';
 /* bandeja: el brazo entra un poco más en cada pista */
 const disco=(p,txt)=>`<svg viewBox="0 0 320 300" aria-hidden="true">${DEFS}
-<circle cx="142" cy="153" r="141" fill="#0004"/><circle cx="142" cy="150" r="140" fill="url(#met)"/><circle cx="142" cy="150" r="134" fill="#141211"/>
-<g id="giro">${surcos(142,150,134)}<circle cx="142" cy="150" r="47" fill="#eadfc4"/><circle cx="142" cy="150" r="42" fill="none" stroke="#b9441f" stroke-width="2"/><path d="M142 105a45 45 0 0 1 32 13" fill="none" stroke="#b9441f" stroke-width="4"/></g>${brillo(142,150,132)}<circle cx="142" cy="150" r="36" fill="#eadfc4"/>
+<circle cx="142" cy="153" r="141" fill="#0004"/><circle cx="142" cy="150" r="140" fill="url(#met)"/><circle cx="142" cy="150" r="134" fill="#141211"/>${surcos(142,150,134)}</svg>
+<svg id="giro" class="capa" viewBox="0 0 320 300" aria-hidden="true"><circle cx="142" cy="150" r="47" fill="#eadfc4"/><circle cx="142" cy="150" r="42" fill="none" stroke="#b9441f" stroke-width="2"/><path d="M142 105a45 45 0 0 1 32 13" fill="none" stroke="#b9441f" stroke-width="4"/></svg>
+<svg class="capa" viewBox="0 0 320 300" aria-hidden="true">${brillo(142,150,132)}<circle id="avance" cx="142" cy="150" r="52" fill="none" stroke="#ffa53d" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 142 150)"/><circle cx="142" cy="150" r="36" fill="#eadfc4"/>
 ${txt?`<text x="142" y="156" text-anchor="middle" fill="#211a15" font-family="Roboto,sans-serif" font-weight="700" font-size="16">${txt}</text>`:`<g id="ico" transform="translate(142 150) scale(1.35)">${ICO.play}</g>`}
 ${perilla(17,22,11)}${perilla(17,280,13)}${perilla(299,276,17)}
 <circle cx="284" cy="53" r="31" fill="#0004"/><circle cx="284" cy="50" r="30" fill="url(#met)" stroke="#857c6d"/><circle cx="284" cy="50" r="21" fill="#b5ad9e" stroke="#776f61"/>
 <g class="brazo" style="--g:${17+p*3}deg"><path d="M3 5V118Q3 134-6 148L-14 162" fill="none" stroke="#0004" stroke-width="8"/><path d="M0 0V116Q0 132-8 146L-16 160" fill="none" stroke="#7d7567" stroke-width="8"/><path d="M-1 0V116Q-1 132-9 146L-17 160" fill="none" stroke="#f2efe7" stroke-width="4"/>
 <g transform="translate(-16 160) rotate(29)"><path d="M-8-4H8V24H-8z" fill="url(#met)" stroke="#5e574b"/><path d="M-5 24H5V31H-5z" fill="#b9441f"/><circle cy="5" r="2" fill="#4b443a"/><circle cy="15" r="2" fill="#4b443a"/></g>
 <rect x="-9" y="-36" width="18" height="24" rx="4" fill="url(#met)" stroke="#5e574b"/><rect x="-4" y="-14" width="8" height="12" fill="#857c6d"/><circle r="10" fill="url(#met)" stroke="#5e574b"/></g></svg>`;
-const chapa=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#141211"/><g id="giro2">${surcos(100,100,99)}<circle cx="100" cy="100" r="34" fill="#c9542b"/><path d="M100 72a28 28 0 0 1 24 14" fill="none" stroke="#eadfc4" stroke-width="4"/></g>${brillo(100,100,98)}</svg>`;
+const chapa=`<span class="vin"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#141211"/>${surcos(100,100,99)}<circle cx="100" cy="100" r="34" fill="#c9542b"/></svg><svg id="giro2" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 72a28 28 0 0 1 24 14" fill="none" stroke="#eadfc4" stroke-width="4"/></svg><svg viewBox="0 0 200 200" aria-hidden="true">${brillo(100,100,98)}</svg></span>`;
 const vu=`<svg viewBox="0 0 120 62" aria-hidden="true"><rect width="120" height="62" fill="#1b140e"/><rect x="5" y="5" width="110" height="52" rx="2" fill="#f3d596"/><ellipse cx="60" cy="60" rx="52" ry="42" fill="#fff0c0" opacity=".8"/><path d="M19 34A52 52 0 0 1 78 17" fill="none" stroke="#211a15" stroke-width="1.5"/><path d="M78 17A52 52 0 0 1 101 34" fill="none" stroke="#c4331a" stroke-width="3.5"/>
 ${[-48,-36,-24,-12,0,12,24,36,48].map(a=>`<path transform="rotate(${a} 60 66)" d="M60 14V20" stroke="${a>18?'#c4331a':'#211a15'}" stroke-width="1.4"/>`).join('')}<text x="60" y="43" text-anchor="middle" font-size="10" font-family="Roboto,sans-serif" fill="#211a15">VU</text><g class="aguja"><path d="M60 66V17" stroke="#211a15" stroke-width="1.4"/></g><path d="M47 57a13 10 0 0 1 26 0z" fill="#1b140e"/></svg>`;
 const vus=`<div class="vus">${vu}${vu}</div>`;
@@ -539,26 +569,32 @@ const nl=()=>base().filter(c=>!fuera.has(id(c))).length;
 const txtRondas=()=>`Rondas: ${cfg.rondas}`+(cfg.modo==='turnos'?` (${cfg.rondas*cfg.equipos.length} canciones)`:'');
 function inicio(){
   marco(`${vus}<h1>¡La tengo!</h1>
-  <div class="blq">${cfg.equipos.map((e,i)=>`<div class="par"><input id="eq${i}" data-eq="${i}" aria-label="Nombre del equipo ${i+1}" maxlength="18" value="${esc(e)}">${cfg.equipos.length>2?`<button data-a="saca" data-i="${i}" style="flex:none" aria-label="Sacar equipo ${i+1}">Sacar</button>`:''}</div>`).join('')}
+  <div class="blq">${cfg.equipos.map((e,i)=>`<div class="par"><input id="eq${i}" data-eq="${i}" aria-label="Nombre del equipo ${i+1}" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="${esc(e)}">${cfg.equipos.length>2?`<button data-a="saca" data-i="${i}" style="flex:none" aria-label="Sacar equipo ${i+1}">Sacar</button>`:''}</div>`).join('')}
   ${cfg.equipos.length<6?'<button class="liso" style="min-height:44px;margin:-8px 0" data-a="suma">Agregar equipo</button>':''}</div>
   <div class="blq" style="gap:10px"><div class="par">${[['duelo','Enfrentamiento'],['turnos','Por turnos']].map(([k,t])=>`<button data-a="modo" data-i="${k}" aria-pressed="${cfg.modo===k}" class="${cfg.modo===k?'on':''}">${t}</button>`).join('')}</div>
   <p style="text-align:center;font-size:15px">${cfg.modo==='turnos'?'Cada equipo adivina solo. En cada ronda, a todos les toca el mismo género.':'Suena para todos. El primer equipo que la saca se lleva los puntos.'}</p></div>
   <div><h2 style="text-align:center"><output id="nr" for="ron">${txtRondas()}</output></h2>
   <input type="range" id="ron" min="1" max="30" value="${cfg.rondas}" aria-label="Cantidad de rondas">
   <div class="esc" aria-hidden="true"><div class="rayas"></div>${[1,10,20,30].map(v=>`<span style="left:calc(15px + (100% - 30px)*${(v-1)/29})">${v}</span>`).join('')}</div></div>
-  <button class="go" data-a="empieza">Empezar</button>${J&&!J.listo?'<button data-a="retoma">Seguir la partida abierta</button>':''}
-  <button class="liso" data-a="lista">Ver las ${nl()} canciones del combo</button><div style="margin-top:auto">${vus}</div>`)}
+  ${J&&!J.listo?`<button class="go" data-a="retoma">Seguir la partida (ronda ${J.modo==='turnos'?(J.r/J.eq.length|0)+1:J.r+1})</button><button data-a="empieza">Empezar una nueva</button>`:'<button class="go" data-a="empieza">Empezar</button>'}
+  <button class="liso" data-a="lista">Ver las ${nl()} canciones del combo</button>`)}
 let filtro='';
 function filas(){const f=plano(filtro),b=base().filter(c=>!f||plano(c.t+' '+c.a).includes(f));
   const gs=[...Object.keys(GENEROS),'Variado'];b.forEach(c=>gs.includes(genero(c))||gs.push(genero(c)));
   return gs.map(g=>{const l=b.filter(c=>genero(c)===g).sort((x,y)=>x.t.localeCompare(y.t,'es'));if(!l.length)return'';
-   return`<h2>${esc(g)} <small>${l.filter(c=>!fuera.has(id(c))).length} de ${l.length} activas</small></h2>`+l.map(c=>`<label><input type="checkbox" data-c="${esc(id(c))}" ${fuera.has(id(c))?'':'checked'}><span><b>${esc(c.t)}</b><small>${esc(c.a)} · ${esc(genero(c))}</small></span>${mias.includes(c)?`<button data-a="borra" data-i="${mias.indexOf(c)}">Borrar</button>`:''}</label>`).join('')}).join('')||'<p>No hay ninguna con ese nombre.</p>'}
+   return`<details data-g="${esc(g)}" ${f||abiertos.has(g)?'open':''}><summary><h2>${esc(g)}<small></small></h2><button class="liso todo" data-a="todo" data-i="${esc(g)}"></button></summary>`+l.map(c=>`<label><input type="checkbox" data-c="${esc(id(c))}" ${fuera.has(id(c))?'':'checked'}><span><b>${esc(c.t)}</b><small>${esc(c.a)}</small></span>${mias.includes(c)?`<button data-a="borra" data-i="${mias.indexOf(c)}">Borrar</button>`:''}</label>`).join('')+'</details>'}).join('')||'<p>No hay ninguna con ese nombre.</p>'}
+const abiertos=new Set();
+const delGenero=g=>base().filter(c=>genero(c)===g);
+const cuenta=()=>app.querySelectorAll('[data-g]').forEach(d=>{const l=delGenero(d.dataset.g),k=l.filter(c=>!fuera.has(id(c))).length;
+  d.querySelector('summary small').textContent=k===l.length?l.length+' canciones':k?k+' de '+l.length+' canciones':'No suena ninguna';d.querySelector('.todo').textContent=k?'Sacar todas':'Poner todas'});
+const refila=()=>{$('#filas').innerHTML=filas();cuenta()};
 function lista(){
-  marco(`<button data-a="inicio" style="align-self:start">Volver</button><h1>Canciones</h1><p>Destildá las que nadie va a conocer. Ojo: acá se ven todos los temas.</p>
-  <div class="blq"><h2>Agregar una</h2><input id="nt" placeholder="Tema" aria-label="Tema"><input id="na" placeholder="Artista" aria-label="Artista"><select id="ng" aria-label="Género">${[...Object.keys(GENEROS),'Variado'].map(g=>`<option>${g}</option>`).join('')}</select><button data-a="agrega">Buscar y agregar</button></div>
-  <input id="fil" type="search" placeholder="Filtrar la lista" aria-label="Filtrar la lista" value="${esc(filtro)}"><button data-a="copia">Copiar las que saqué y las que agregué</button><div class="lista" id="filas">${filas()}</div>`)}
+  marco(`<button data-a="inicio" style="align-self:start">Volver</button><h1>Canciones</h1><p>Destildá las que nadie va a conocer. Ojo: al abrir un género se ven los temas.</p>
+  <input id="fil" type="search" placeholder="Buscar tema o artista" aria-label="Buscar tema o artista" autocomplete="off" value="${esc(filtro)}"><div class="lista" id="filas">${filas()}</div>
+  <div class="blq"><h2>Agregar una canción</h2><input id="nt" placeholder="Tema" aria-label="Tema" autocomplete="off"><input id="na" placeholder="Artista" aria-label="Artista" autocomplete="off"><select id="ng" aria-label="Género">${[...Object.keys(GENEROS),'Variado'].map(g=>`<option>${g}</option>`).join('')}</select><button data-a="agrega">Buscar y agregar</button></div>
+  <button class="liso" data-a="copia">Copiar las que saqué y las que agregué</button>`);cuenta()}
 const pts=v=>v+(v===1?' punto':' puntos');
-const tabla=()=>`<div class="tabla">${J.eq.map(e=>`<span>${esc(e.n)}: ${e.p}</span>`).join('')}</div>`;
+const tabla=()=>`<div class="marc" style="grid-template-columns:repeat(${J.eq.length===4?2:Math.min(J.eq.length,3)},1fr)">${J.eq.map((e,i)=>`<span class="${J.fin&&J.fin.q===i&&J.fin.v?'gana':''}">${esc(e.n)}<b>${e.p}</b></span>`).join('')}</div>`;
 function juego(){
   const c=actual&&actual.c,v=SEGS.length-J.pista,T=J.modo==='turnos',n=J.eq.length,q=T?J.r%n:-1,cat=T?J.mazo[0]?.cat:'';
   const ronda=T?`Ronda ${(J.r/n|0)+1} de ${J.tot/n|0}`:`Ronda ${J.r+1} de ${J.tot}`;
@@ -566,30 +602,30 @@ function juego(){
    <button class="tapa" data-a="play" aria-label="Reproducir o parar">${chapa}<span class="arte">${actual?.img?`<img alt="Tapa del disco" src="${esc(actual.img)}" onerror="this.remove()">`:''}</span></button>
    <div class="tema"><b>${esc(c?.t||'')}</b><span>${esc(c?.a||'')}</span></div>
    <button class="go" style="margin-top:auto" data-a="sigue">${J.r+1>=J.tot?'Ver el resultado':T?'Turno de '+esc(J.eq[(q+1)%n].n):'Siguiente canción'}</button><button class="liso" data-a="corrige">Me equivoqué, volver atrás</button>`);
-  marco(`<div class="disp">${T?`<span style="display:block;font-size:15px">${ronda} · ${esc(cat)}</span><span class="gr">Turno de ${esc(J.eq[q].n)}</span>`:`<span class="gr">${ronda}</span>`}${tabla()}</div>
+  marco(`<div class="disp">${T?`<span class="info">${ronda} · ${esc(cat)}</span><span class="gr">Turno de ${esc(J.eq[q].n)}</span>`:`<span class="info">${ronda}</span>`}${tabla()}</div>
   <button id="disco" data-a="play" ${actual?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
   (actual===false?`<p style="text-align:center;font-weight:500">No pude conectarme al catálogo de música. Si lo abriste desde la vista previa del chat, ahí la música no funciona: abrilo en el navegador.</p><button class="go" data-a="reintenta">Probar de nuevo</button>`:
   `<div class="leds" role="img" aria-label="Pista ${J.pista+1} de 5">${SEGS.map((x,i)=>`<div class="${i<J.pista?'ya':i===J.pista?'hoy':''}"><i></i>${x} s</div>`).join('')}</div>
    <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
    <div class="eqs">${T?`<button data-a="gano" data-i="${q}" ${actual?'':'disabled'}>¡La sacaron!</button>`:J.eq.map((e,i)=>`<button data-a="gano" data-i="${i}" ${actual?'':'disabled'}>${esc(e.n)}</button>`).join('')}</div>
    <button class="go" data-a="mas" ${actual?'':'disabled'}>${T?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:'mostrar la respuesta'}</button>
-   <div class="par"><button data-a="espia" ${actual?'':'disabled'}>${espiar?'Tapar respuesta':'Ver respuesta'}</button><button data-a="otra" ${actual?'':'disabled'}>Cambiar canción</button></div>`)+
-  '');
-  app.firstChild.insertAdjacentHTML('beforeend','<button class="liso" style="min-height:44px;margin:auto 0 -14px" data-a="salir">Salir de la partida</button>')}
+   <div class="par chico"><button data-a="espia" ${actual?'':'disabled'}>${espiar?'Tapar respuesta':'Ver respuesta'}</button><button data-a="otra" ${actual?'':'disabled'}>Cambiar canción</button><button data-a="salir">Salir</button></div>`)+
+  (actual===false?'<button class="liso" data-a="salir">Salir de la partida</button>':''))}
 function final(){
-  const o=[...J.eq].sort((a,b)=>b.p-a.p),emp=o.filter(e=>e.p===o[0].p);
-  marco(`${vus}<h1 style="overflow-wrap:anywhere;margin:12px 0">${emp.length>1?'¡Empate!':'Ganó '+esc(o[0].n)}</h1>
-  <div class="disp" style="display:grid;gap:8px;padding:18px">${o.map(e=>`<div style="display:flex;justify-content:space-between;gap:12px;font-size:25px"><span>${esc(e.n)}</span><b>${e.p}</b></div>`).join('')}</div>
-  <button class="go" data-a="empieza">Revancha</button><button data-a="inicio">Cambiar equipos</button><div style="margin-top:auto">${vus}</div>`)}
+  duerme();const o=[...J.eq].sort((a,b)=>b.p-a.p),emp=o.filter(e=>e.p===o[0].p),h=J.his||[];
+  marco(`${vus}<div class="gano">${emp.length>1?`<h1>¡Empate!</h1><p>${emp.map(e=>esc(e.n)).join(' y ')}</p>`:`<p>Ganó</p><h1>${esc(o[0].n)}</h1>`}</div>
+  <div class="disp" style="display:grid;gap:8px;padding:14px 18px">${o.map(e=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:22px"><span style="overflow-wrap:anywhere">${esc(e.n)}</span><b style="font-size:34px;line-height:1.1;font-weight:500">${e.p}</b></div>`).join('')}</div>
+  <button class="go" data-a="empieza">Revancha</button><button data-a="inicio">Cambiar equipos</button>
+  ${h.length?`<h2 style="margin-top:8px">Lo que sonó</h2><ul class="sono">${h.map(x=>`<li><span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span><span>${x.q<0?'Nadie':esc(J.eq[x.q].n)+'<br>'+pts(x.v)}</span></li>`).join('')}</ul>`:''}`)}
 let vista='inicio';
 function pinta(){if(vista==='juego')graba('juego',J);({inicio,lista,juego:()=>J.listo?final():juego()})[vista]();
-  if(sonando&&$('#ico'))$('#ico').innerHTML=ICO.stop}
+  if(sonando&&$('#ico'))$('#ico').innerHTML=ICO.stop;if(avance)anillo()}
 const va=v=>{vista=v;pinta();scrollTo(0,0)};
 const guarda=()=>{graba('cfg',cfg);const y=scrollY;pinta();scrollTo(0,y)};
 const AC={
  empieza(){vista='juego';empieza();if(!J||!J.mazo.length)va('inicio');scrollTo(0,0)},
- retoma(){vista='juego';if(J.fin){J.r++;J.mazo.shift();J.fin=null;J.pista=0;if(J.r>=J.tot){J.listo=true;return pinta()}}carga()},
- inicio(){para();va('inicio')},salir(){para();cargando++;va('inicio')},lista(){va('lista')},
+ retoma(){vista='juego';if(J.fin){anota();J.r++;J.mazo.shift();J.fin=null;J.pista=0;if(J.r>=J.tot){J.listo=true;return pinta()}}carga()},
+ inicio(){para();va('inicio')},salir(){para();duerme();cargando++;va('inicio')},lista(){va('lista')},
  suma(){let k=1;while(cfg.equipos.includes('Equipo '+k))k++;cfg.equipos.push('Equipo '+k);guarda()},saca(i){cfg.equipos.splice(i,1);guarda()},
  modo(i){cfg.modo=i;guarda()},
  play(){sonando?para():suena(J.fin?28:SEGS[J.pista])},
@@ -600,13 +636,16 @@ const AC={
   const c={t,a,p:'todos',g:$('#ng').value};if(base().some(x=>plano(id(x))===plano(id(c))))return avisa('Esa ya está en la lista.');
   avisa('Buscando…');try{if(!await busca(c))return avisa('No la encontré. Revisá cómo está escrito.')}catch{return avisa('Sin conexión, probá de nuevo.')}
   mias.push(c);graba('mias',mias);avisa('Agregada: '+t);if(vista==='lista')pinta()},
- borra(i){mias.splice(i,1);graba('mias',mias);$('#filas').innerHTML=filas()},
+ borra(i){mias.splice(i,1);graba('mias',mias);refila()},
+ todo(g){const l=delGenero(g).map(id),saco=l.some(c=>!fuera.has(c));l.forEach(c=>saco?fuera.add(c):fuera.delete(c));graba('fuera',[...fuera]);
+  l.forEach(c=>{const x=app.querySelector(`[data-c="${CSS.escape(c)}"]`);if(x)x.checked=!saco});cuenta()},
  async copia(){const t='Saqué:\n'+([...fuera].join('\n')||'ninguna')+'\n\nAgregué:\n'+(mias.map(id).join('\n')||'ninguna');
   try{await navigator.clipboard.writeText(t);avisa('Copiado. Ya lo podés pegar en el chat.')}catch{avisa('No pude copiar desde este navegador.')}}
 };
-app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(b.closest('label'))e.preventDefault();AC[b.dataset.a](b.dataset.i)}});
-app.addEventListener('input',e=>{const x=e.target;if(x.dataset.eq){cfg.equipos[x.dataset.eq]=x.value;graba('cfg',cfg)}if(x.id==='ron'){cfg.rondas=+x.value;$('#nr').textContent=txtRondas();graba('cfg',cfg)}if(x.id==='fil'){filtro=x.value;$('#filas').innerHTML=filas()}});
-app.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){e.target.checked?fuera.delete(c):fuera.add(c);graba('fuera',[...fuera]);const f=$('#filas'),y=scrollY;f.innerHTML=filas();scrollTo(0,y)}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(b.closest('label,summary'))e.preventDefault();AC[b.dataset.a](b.dataset.i)}});
+app.addEventListener('input',e=>{const x=e.target;if(x.dataset.eq){cfg.equipos[x.dataset.eq]=x.value;graba('cfg',cfg)}if(x.id==='ron'){cfg.rondas=+x.value;$('#nr').textContent=txtRondas();graba('cfg',cfg)}if(x.id==='fil'){filtro=x.value;refila()}});
+app.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){e.target.checked?fuera.delete(c):fuera.add(c);graba('fuera',[...fuera]);cuenta()}});
+app.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g&&!filtro)e.target.open?abiertos.add(g):abiertos.delete(g)},true);
 pinta();
 }
 </script></body></html>
