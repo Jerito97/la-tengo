@@ -523,12 +523,16 @@ function descarta(){
   const l=porTurno()?repuestos():[],x=J.mazo.shift();if(!porTurno())return;
   const nue=l.filter(c=>!usadas.has(id(c))),f=y=>y.find(c=>genero(c)===x.cat&&c.p===x.p)||y.find(c=>genero(c)===x.cat);
   const c=f(nue)||f(l)||nue[0]||l[0];if(c)J.mazo.unshift({...c,cat:x.cat})}
-/* cada equipo tiene un comodín por partida: cambiar la canción */
+/* en enfrentamiento, si nadie la saca se saltea: no gasta la ronda y dice cuál era */
+function saltea(){
+  const x=J.mazo[0];if(J.mazo.length<=(J.des?1:J.tot-J.r))return avisa('No quedan más canciones para cambiar.');
+  otra();avisa(`Era ${x.t}, de ${x.a}.`)}
+/* por turnos, cada equipo tiene un comodín por partida: cambiar la canción */
 let eligeCom=false;
 const tieneCom=i=>(J.eq[i].c??1)>0;
 function usaCom(i){
   eligeCom=false;if(!tieneCom(i))return;
-  if(porTurno()?!repuestos().length:J.mazo.length<=J.tot-J.r){pinta();return avisa('No quedan más canciones para cambiar.')}
+  if(!repuestos().length){pinta();return avisa('No quedan más canciones para cambiar.')}
   J.eq[i].c=0;otra();avisa(J.eq[i].n+' usó su comodín.')}
 function empieza(){
   const m=reparte();if(!m.length)return avisa('No hay canciones suficientes. Sumá géneros o prendé más en la lista.');
@@ -636,16 +640,16 @@ function juego(){
    <div class="tema"><b>${esc(c?.t||'')}</b><span>${esc(c?.a||'')}</span></div>
    ${g&&!J.des?`<button data-a="artista" aria-pressed="${!!f.art}" class="${f.art?'on':''}" style="margin-top:auto">${f.art?'Artista sumado':'También dijeron el artista'}: +${x2?2:1}</button>`:''}
    <button class="go" ${g&&!J.des?'':'style="margin-top:auto"'} data-a="sigue">${ult?'Ver el resultado':T?'Turno de '+esc(J.eq[(q+1)%n].n):J.des?'Otra para desempatar':'Siguiente canción'}</button><button class="liso" data-a="corrige">Me equivoqué, volver atrás</button>`)}
-  const quienes=J.eq.map((e,i)=>i).filter(i=>eligeCom?tieneCom(i)&&(!T||i===q):J.des?J.des.includes(i):T?(R?i!==q:i===q):true);
-  const hayCom=!J.des&&!R&&(T?tieneCom(q):J.eq.some((e,i)=>tieneCom(i)));
+  const quienes=J.eq.map((e,i)=>i).filter(i=>J.des?J.des.includes(i):T?(R?i!==q:i===q):true);
+  const hayCom=T&&tieneCom(q);
   marco(`<div class="disp">${T?`<span class="info">${ronda} · ${esc(cat)}</span><span class="gr">${R?'¿Quién la roba?':'Turno de '+esc(J.eq[q].n)}</span>`:`<span class="info">${ronda}</span>`}${tabla()}</div>
   <button id="disco" ${T?'style="--x:523px"':''} data-a="play" ${actual?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
   (actual===false?`<p style="text-align:center;font-weight:500">No pude conectarme al catálogo de música. Si lo abriste desde la vista previa del chat, ahí la música no funciona: abrilo en el navegador.</p><button class="go" data-a="reintenta">Probar de nuevo</button>`:
   `<div class="leds" role="img" aria-label="Pista ${J.pista+1} de 5">${SEGS.map((x,i)=>`<div class="${i<J.pista?'ya':i===J.pista?'hoy':''}"><i></i>${x} s</div>`).join('')}</div>
-   <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:eligeCom?(T?'¿Usan el comodín para cambiar la canción?':'¿Quién usa su comodín y cambia la canción?'):R?`El primero que la saca se lleva ${pts(v)}`:J.des?'El primero que la saca gana':T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
+   <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:eligeCom?'¿Usan el comodín para cambiar la canción?':R?`El primero que la saca se lleva ${pts(v)}`:J.des?'El primero que la saca gana':T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
    <div class="eqs">${quienes.map(i=>`<button data-a="${eligeCom?'usacom':'gano'}" data-i="${i}" ${no}>${T&&eligeCom?'Cambiar la canción':T&&!R?'¡La sacaron!':esc(J.eq[i].n)}</button>`).join('')}</div>
    ${eligeCom?'<button class="go" data-a="comodin">No usar comodín</button>':`<button class="go" data-a="mas" ${no}>${T&&!R?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:T&&!R?'que la roben':'mostrar la respuesta'}</button>`}
-   <div class="par chico"><button data-a="espia" ${no}>${espiar?'Tapar respuesta':'Ver respuesta'}</button>${R?'<button data-a="noroba">Volver al turno</button>':J.des?'':`<button data-a="comodin" ${actual&&hayCom?'':'disabled'}>${hayCom?'Comodín: otro tema':'Comodín usado'}</button>`}<button data-a="salir">Salir</button></div>`)+
+   <div class="par chico"><button data-a="espia" ${no}>${espiar?'Tapar respuesta':'Ver respuesta'}</button>${R?'<button data-a="noroba">Volver al turno</button>':!T?`<button data-a="saltea" ${no}>Saltear canción</button>`:`<button data-a="comodin" ${actual&&hayCom?'':'disabled'}>${hayCom?'Comodín: otro tema':'Comodín usado'}</button>`}<button data-a="salir">Salir</button></div>`)+
   (actual===false?'<button class="liso" data-a="salir">Salir de la partida</button>':''))}
 function final(){
   duerme();const o=[...J.eq].sort((a,b)=>b.p-a.p),emp=o.filter(e=>e.p===o[0].p),h=J.his||[];
@@ -667,7 +671,7 @@ const AC={
  play(){sonando?para():suena(J.fin?28:SEGS[J.pista])},
  mas(){if(J.pista<4){J.pista++;pinta();suena(SEGS[J.pista])}else if(porTurno()&&!J.robo){J.robo=true;eligeCom=false;pinta()}else cierra(-1)},
  gano(i){cierra(+i)},corrige(){para();if(J.fin.q>=0)J.eq[J.fin.q].p-=J.fin.v;J.fin=null;pinta()},
- oir,sigue,artista,desempata,reintenta:carga,noroba(){J.robo=false;pinta()},
+ oir,saltea,sigue,artista,desempata,reintenta:carga,noroba(){J.robo=false;pinta()},
  comodin(){eligeCom=!eligeCom;pinta()},usacom(i){usaCom(+i)},
  elegir(){va('elegir')},genero(g){cfg.sin.includes(g)?cfg.sin.splice(cfg.sin.indexOf(g),1):cfg.sin.push(g);guarda()},
  todosg(){cfg.sin=[];guarda()},nadag(){cfg.sin=generos().map(x=>x.g);guarda()},espia(){espiar=!espiar;pinta()},
