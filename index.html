@@ -46,7 +46,7 @@ input{width:100%;min-height:50px;font-size:17px;border:1px solid #6b6356;border-
 .vus{display:flex;gap:14px}.vus svg{flex:1;width:50%;border-radius:5px;box-shadow:0 0 0 1px #000,0 2px 5px #0006}
 .aguja{transform-origin:60px 66px;animation:vu 3.4s ease-in-out infinite alternate}.vus svg+svg .aguja{animation-duration:2.6s;animation-delay:-1.3s}
 @keyframes vu{0%{transform:rotate(-40deg)}35%{transform:rotate(-12deg)}55%{transform:rotate(-26deg)}80%{transform:rotate(8deg)}100%{transform:rotate(-18deg)}}
-#disco{position:relative;border:0;background:none;box-shadow:none;padding:0;width:clamp(190px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--x,493px))*1.06),100%);align-self:center;display:block;opacity:1;border-radius:14px}#disco:active{transform:none}
+#disco{position:relative;border:0;background:none;box-shadow:none;padding:0;width:clamp(190px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--x,495px))*1.06),100%);align-self:center;display:block;opacity:1;border-radius:14px}#disco:active{transform:none}
 #disco svg{display:block;width:100%;overflow:visible}#disco .capa{position:absolute;inset:0}
 #giro{animation:g 1.8s linear infinite paused;transform-origin:44.375% 50%;will-change:transform}.suena #giro{animation-play-state:running}@keyframes g{to{transform:rotate(1turn)}}
 .brazo{transform:translate(284px,50px) rotate(-3deg);transition:transform .35s}.suena .brazo{transform:translate(284px,50px) rotate(var(--g))}
@@ -76,6 +76,7 @@ summary h2{flex:1;line-height:1.25}summary small{display:block;font-size:14px;fo
 .quieto .vin,.quieto .marc .gana b{animation:none}
 .oir{width:42px;min-height:42px;height:42px;flex:none;margin-right:4px;padding:0;border-radius:50%}.oir svg{display:block;width:100%}.oir[data-e=suena]{background:linear-gradient(#ffe0a6,#ffbe62)}.oir[data-e=busca] svg{animation:late .5s ease-in-out infinite alternate}@keyframes late{to{opacity:.25}}
 [hidden]{display:none!important}
+.par .go{font-size:18px;font-weight:700;line-height:1.2;min-height:58px}.par .vuelve{flex:0 0 78px}
 .chico button{font-size:14px;padding:6px 4px;line-height:1.2}
 #aviso{pointer-events:none;position:fixed;z-index:3;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:484px;margin:auto;background:#2b1509;color:var(--ambar);border-radius:8px;padding:14px;font-weight:500;text-align:center;box-shadow:0 0 0 3px #b8b1a2,0 6px 16px #000a}
 @media(max-height:720px){.panel{gap:11px;padding:22px 16px}}
@@ -643,17 +644,17 @@ function juego(){
   const quienes=J.eq.map((e,i)=>i).filter(i=>J.des?J.des.includes(i):T?(R?i!==q:i===q):true);
   const hayCom=T&&tieneCom(q);
   marco(`<div class="disp">${T?`<span class="info">${ronda} · ${esc(cat)}</span><span class="gr">${R?'¿Quién la roba?':'Turno de '+esc(J.eq[q].n)}</span>`:`<span class="info">${ronda}</span>`}${tabla()}</div>
-  <button id="disco" ${T?'style="--x:523px"':''} data-a="play" ${actual?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
+  <button id="disco" ${T?'style="--x:525px"':''} data-a="play" ${actual?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
   (actual===false?`<p style="text-align:center;font-weight:500">No pude conectarme al catálogo de música. Si lo abriste desde la vista previa del chat, ahí la música no funciona: abrilo en el navegador.</p><button class="go" data-a="reintenta">Probar de nuevo</button>`:
   `<div class="leds" role="img" aria-label="Pista ${J.pista+1} de 5">${SEGS.map((x,i)=>`<div class="${i<J.pista?'ya':i===J.pista?'hoy':''}"><i></i>${x} s</div>`).join('')}</div>
    <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:eligeCom?'¿Usan el comodín para cambiar la canción?':R?`El primero que la saca se lleva ${pts(v)}`:J.des?'El primero que la saca gana':T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
    <div class="eqs">${quienes.map(i=>`<button data-a="${eligeCom?'usacom':'gano'}" data-i="${i}" ${no}>${T&&eligeCom?'Cambiar la canción':T&&!R?'¡La sacaron!':esc(J.eq[i].n)}</button>`).join('')}</div>
-   ${eligeCom?'<button class="go" data-a="comodin">No usar comodín</button>':`<button class="go" data-a="mas" ${no}>${T&&!R?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:T&&!R?'que la roben':'mostrar la respuesta'}</button>`}
-   <div class="par chico"><button data-a="espia" ${no}>${espiar?'Tapar respuesta':'Ver respuesta'}</button>${R?'<button data-a="noroba">Volver al turno</button>':!T?`<button data-a="saltea" ${no}>Saltear canción</button>`:`<button data-a="comodin" ${actual&&hayCom?'':'disabled'}>${hayCom?'Comodín: otro tema':'Comodín usado'}</button>`}<button data-a="salir">Salir</button></div>`)+
+   ${eligeCom?'<button class="go" data-a="comodin">No usar comodín</button>':`<div class="par">${R||J.pista?`<button data-a="atras" class="vuelve" aria-label="${R?'Volver al turno':`Volver a ${SEGS[J.pista-1]} s`}">Volver</button>`:''}<button class="go" data-a="mas" ${no}>${T&&!R?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:T&&!R?'que la roben':'mostrar la respuesta'}</button></div>`}
+   <div class="par chico"><button data-a="espia" ${no}>${espiar?'Tapar respuesta':'Ver respuesta'}</button>${R?'':!T?`<button data-a="saltea" ${no}>Saltear canción</button>`:`<button data-a="comodin" ${actual&&hayCom?'':'disabled'}>${hayCom?'Comodín: otro tema':'Comodín usado'}</button>`}<button data-a="salir">Salir</button></div>`)+
   (actual===false?'<button class="liso" data-a="salir">Salir de la partida</button>':''))}
 function final(){
   duerme();const o=[...J.eq].sort((a,b)=>b.p-a.p),emp=o.filter(e=>e.p===o[0].p),h=J.his||[];
-  marco(`${vus}<div class="gano">${emp.length>1?`<h1>¡Empate!</h1><p>${emp.map(e=>esc(e.n)).join(' y ')}</p>`:`<p>Ganó</p><h1>${esc(o[0].n)}</h1>`}</div>
+  marco(`${vus}<div class="gano">${emp.length>1?`<h1>¡Empate!</h1><p>${emp.map(e=>esc(e.n)).join(', ').replace(/, ([^,]*)$/,' y $1')}</p>`:`<p>Ganó</p><h1>${esc(o[0].n)}</h1>`}</div>
   <div class="disp" style="display:grid;gap:8px;padding:14px 18px">${o.map(e=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:22px"><span style="overflow-wrap:anywhere">${esc(e.n)}</span><b style="font-size:34px;line-height:1.1;font-weight:500">${e.p}</b></div>`).join('')}</div>
   ${emp.length>1?'<button class="go" data-a="desempata">Jugar el desempate</button><button data-a="empieza">Revancha</button>':'<button class="go" data-a="empieza">Revancha</button>'}<button data-a="inicio">Cambiar equipos</button>
   ${h.length?`<h2 style="margin-top:8px">Lo que sonó</h2><ul class="sono">${h.map(x=>`<li><span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span><span>${x.q<0?'Nadie':esc(J.eq[x.q].n)+'<br>'+pts(x.v)}</span></li>`).join('')}</ul>`:''}`)}
@@ -671,7 +672,7 @@ const AC={
  play(){sonando?para():suena(J.fin?28:SEGS[J.pista])},
  mas(){if(J.pista<4){J.pista++;pinta();suena(SEGS[J.pista])}else if(porTurno()&&!J.robo){J.robo=true;eligeCom=false;pinta()}else cierra(-1)},
  gano(i){cierra(+i)},corrige(){para();if(J.fin.q>=0)J.eq[J.fin.q].p-=J.fin.v;J.fin=null;pinta()},
- oir,saltea,sigue,artista,desempata,reintenta:carga,noroba(){J.robo=false;pinta()},
+ oir,saltea,sigue,artista,desempata,reintenta:carga,atras(){para();if(J.robo)J.robo=false;else if(J.pista)J.pista--;pinta()},
  comodin(){eligeCom=!eligeCom;pinta()},usacom(i){usaCom(+i)},
  elegir(){va('elegir')},genero(g){cfg.sin.includes(g)?cfg.sin.splice(cfg.sin.indexOf(g),1):cfg.sin.push(g);guarda()},
  todosg(){cfg.sin=[];guarda()},nadag(){cfg.sin=generos().map(x=>x.g);guarda()},espia(){espiar=!espiar;pinta()},
@@ -685,7 +686,9 @@ const AC={
  async copia(){const t='Saqué:\n'+(sacadas().join('\n')||'ninguna')+'\n\nAgregué:\n'+(mias.map(id).join('\n')||'ninguna');
   try{await navigator.clipboard.writeText(t);avisa('Copiado. Ya lo podés pegar en el chat.')}catch{avisa('No pude copiar desde este navegador.')}}
 };
-app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(b.closest('label,summary'))e.preventDefault();AC[b.dataset.a](b.dataset.i)}});
+/* un doble toque sin querer no puede avanzar dos pasos */
+const FRENO=350, PASOS=new Set(['empieza','retoma','mas','gano','sigue','saltea','usacom','atras','corrige','desempata','artista']);let paso=0;
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(PASOS.has(b.dataset.a)){if(Date.now()-paso<FRENO)return;paso=Date.now()}if(b.closest('label,summary'))e.preventDefault();AC[b.dataset.a](b.dataset.i)}});
 app.addEventListener('input',e=>{const x=e.target;if(x.dataset.eq){cfg.equipos[x.dataset.eq]=x.value;graba('cfg',cfg)}if(x.id==='ron'){cfg.rondas=+x.value;$('#nr').textContent=txtRondas();graba('cfg',cfg)}if(x.id==='fil'){filtro=x.value;refila()}});
 app.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){e.target.checked?fuera.delete(c):fuera.add(c);graba('fuera',[...fuera]);cuenta()}});
 app.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g&&!filtro)e.target.open?abiertos.add(g):abiertos.delete(g)},true);
