@@ -1,0 +1,36 @@
+{
+  "rules": {
+    "salas": {
+      "$c": {
+        ".read": true,
+        ".write": "!newData.exists() || !data.exists() || data.child('t').val() < now - 43200000",
+        ".validate": "$c.matches(/^[0-9]{4}$/) && newData.hasChildren(['t', 'e'])",
+        "t": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+        "e": {
+          ".write": "newData.exists() && data.parent().child('t').exists()",
+          ".validate": "newData.isString() && newData.val().length < 3000"
+        },
+        "w": {
+          ".write": "newData.exists() && data.parent().child('t').exists()",
+          ".validate": "newData.isString() && newData.val().length < 16"
+        },
+        "j": {
+          "$j": {
+            ".write": "data.parent().parent().child('t').exists()",
+            ".validate": "$j.length < 20 && newData.hasChildren(['n', 'e'])",
+            "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 18" },
+            "e": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
+            "$x": { ".validate": false }
+          }
+        },
+        "p": {
+          "$n": {
+            ".write": "!data.exists() && newData.exists() && data.parent().parent().child('w').val() === $n",
+            ".validate": "newData.isString() && newData.parent().parent().child('j').hasChild(newData.val())"
+          }
+        },
+        "$x": { ".validate": false }
+      }
+    }
+  }
+}

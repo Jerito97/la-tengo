@@ -51,7 +51,7 @@ input{width:100%;min-height:50px;font-size:17px;border:0;border-radius:7px;backg
 .seg{position:relative;display:table;margin:5px auto 0;padding:0 2px;font:400 30px/1 Segmentos,monospace;text-align:right;color:#ffb04a;text-shadow:0 0 12px #ff7a1acc}.seg::before{content:attr(data-g);position:absolute;right:2px;top:0;color:#ffa53d17;text-shadow:none}
 .marc .gana b{animation:prende .28s steps(2,jump-none) 5}@keyframes prende{from{opacity:.15}}
 .info{font-size:15px;display:block}.disp .gr{text-wrap:balance;font-size:24px;line-height:1.2;display:block}
-.vus{display:flex;gap:14px;padding:0 20px}.vus+h1{margin-top:-6px}.vus svg{flex:1;width:50%;border-radius:5px;box-shadow:0 0 0 1px #000,0 0 0 2px #6d6455,0 0 26px 2px #ff9a3d55}
+.vus{display:flex;gap:14px;padding:0 50px}.vus+h1{margin-top:-10px;padding-bottom:7px!important}.vus svg{flex:1;width:50%;border-radius:5px;box-shadow:0 0 0 1px #000,0 0 0 2px #6d6455,0 0 26px 2px #ff9a3d55}
 .aguja{transform-origin:60px 66px;animation:vu 3.4s ease-in-out infinite alternate}.vus svg+svg .aguja{animation-duration:2.6s;animation-delay:-1.3s}
 @keyframes vu{0%{transform:rotate(-40deg)}35%{transform:rotate(-12deg)}55%{transform:rotate(-26deg)}80%{transform:rotate(8deg)}100%{transform:rotate(-18deg)}}
 #disco{position:relative;border:0;background:none;box-shadow:none;padding:0;width:clamp(190px,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--x,495px))*1.06),100%);align-self:center;display:block;opacity:1;border-radius:14px}#disco:active{transform:none}
@@ -99,12 +99,24 @@ summary h2{flex:1;line-height:1.25}summary small{display:block;font-size:14px;fo
 .gen[aria-pressed=true] i{background:radial-gradient(circle at 45% 40%,#fff6cf,#ffb23c 55%,#e87a12);box-shadow:0 0 10px 2px #ffa53daa}.gen[aria-pressed=false]{color:#6a6053;font-weight:500;background:linear-gradient(#d6d0c3,#cac3b4)}
 .quieto .vin,.quieto .arte,.quieto .marc .gana b{animation:none}
 .oir{width:42px;min-height:42px;height:42px;flex:none;margin-right:4px;padding:0;border-radius:50%}.oir svg{display:block;width:100%}.oir[data-e=suena]{background:linear-gradient(#ffe0a6,#ffbe62)}.oir[data-e=busca] svg{animation:late .5s ease-in-out infinite alternate}@keyframes late{to{opacity:.25}}
+/* sala y celulares */
+.cod{display:flex;justify-content:center;font:400 64px/1 Segmentos,monospace;color:#ffb04a;text-shadow:0 0 18px #ff7a1acc;letter-spacing:.08em;padding:6px 0 2px}
+.gente{display:grid;gap:10px}.gente>div{border-top:1px solid #a79e8d;padding-top:8px;line-height:1.35;overflow-wrap:anywhere}.gente b{display:block}
+.vidrio .gente>div{border-color:#ffa53d38}
+#tengo{align-self:center;width:min(100%,46dvh);aspect-ratio:1;margin:auto 0;border-radius:50%;padding:0 12%;font:400 clamp(30px,10vw,44px)/1.08 "Paytone One",sans-serif;text-wrap:balance;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#bfa585;
+ background:radial-gradient(circle at 50% 30%,#4a3020,#2a190e 70%);box-shadow:0 0 0 7px #14100c,0 0 0 12px #8b8271,0 0 0 14px #14100c,0 10px 22px 12px #0005,inset 0 -10px 0 #180d06,inset 0 2px 0 #ffffff2e;opacity:1;transition:none}
+#tengo small{display:block;font:500 17px/1.3 Roboto,sans-serif;margin-top:8px}
+#tengo.otro{color:var(--crema)}
+#tengo.ya{color:#fff;text-shadow:0 2px 2px #5b1d0b;background:radial-gradient(circle at 50% 28%,#ff9a5c,#df5a26 45%,#ad3d17);box-shadow:0 0 0 7px #14100c,0 0 0 12px #8b8271,0 0 0 14px #14100c,0 0 60px 22px #ff8a2a99,inset 0 -12px 0 #792508,inset 0 2px 0 #ffd0b0}
+#tengo.ya:active,#tengo.va{transform:translateY(5px);filter:none;color:#fff;background:radial-gradient(circle at 50% 28%,#e9783f,#bd4a1d 55%,#93310f);box-shadow:0 0 0 7px #14100c,0 0 0 12px #8b8271,0 0 0 14px #14100c,0 0 40px 14px #ff8a2a77,inset 0 -4px 0 #792508}
+#tengo.mio{color:#3a2405;background:radial-gradient(circle at 50% 28%,#fff0b8,#ffc24a 50%,#d8891a);box-shadow:0 0 0 7px #14100c,0 0 0 12px #8b8271,0 0 0 14px #14100c,0 0 70px 28px #ffb03dbb,inset 0 -10px 0 #9a5c0c;animation:prende .16s steps(2,jump-none) 4}
+.tapita{width:min(62%,30dvh);aspect-ratio:1;align-self:center;object-fit:cover;border-radius:3px;box-shadow:0 10px 24px #000}
 [hidden]{display:none!important}
 .par .go{font-size:18px;font-weight:700;line-height:1.2;min-height:58px}.par .vuelve{flex:0 0 78px}
 .chico button{font-size:14px;padding:6px 4px;line-height:1.2}
 #aviso{pointer-events:none;position:fixed;z-index:3;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:484px;margin:auto;background:linear-gradient(#2c1a0f,#150e0a);color:var(--ambar);border-radius:9px;padding:14px;font-weight:500;text-align:center;box-shadow:0 0 0 1px #000,0 0 0 3px #8b8271,0 8px 22px #000b,inset 0 1px 0 #ffffff2e}
 @media(max-height:720px){.panel{gap:11px;padding:22px 16px}}
-@media(prefers-reduced-motion:reduce){#giro,#giro2,.aguja,.vin,.marc .gana b,.arte,.oro,.oro::after,.entra>*{animation:none!important}.papel{display:none}.brazo{transition:none}.aguja{transform:rotate(-22deg)}}
+@media(prefers-reduced-motion:reduce){#giro,#giro2,.aguja,.vin,.marc .gana b,#tengo,.arte,.oro,.oro::after,.entra>*{animation:none!important}.papel{display:none}.brazo{transition:none}.aguja{transform:rotate(-22deg)}}
 </style></head><body><main id="app"></main><div id="aviso" role="status" hidden></div>
 <script>
 {
@@ -440,7 +452,7 @@ const mide=s=>{avance={s,t:performance.now()};anillo()};
 let luz=null;
 const despierta=async()=>{try{if((!luz||luz.released)&&document.visibilityState==='visible')luz=await navigator.wakeLock?.request('screen')}catch{}};
 const duerme=()=>{luz?.release?.().catch(()=>{});luz=null};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)para();else if(vista==='juego'&&J&&!J.listo)despierta()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)para();else if(vista==='juego'&&J&&!J.listo||vista==='jugador'||vista==='sala')despierta()});
 /* la luz detrás del disco sigue el volumen de la música */
 function late(s){try{const a=CTX.createAnalyser();a.fftSize=512;s.connect(a);const d=new Uint8Array(512);let n=0;
   const f=()=>{const h=$('.halo');if(fuente!==s||!h){if(h)h.style.cssText='';return}
@@ -567,11 +579,12 @@ function usaCom(i){
   J.eq[i].c=0;otra();avisa(J.eq[i].n+' usó su comodín.')}
 function empieza(){
   const m=reparte();if(!m.length)return avisa('No hay canciones suficientes. Sumá géneros o prendé más en la lista.');
-  J={eq:cfg.equipos.map((e,i)=>({n:e.trim()||'Equipo '+(i+1),p:0,c:1})),mazo:m,modo:cfg.modo,r:0,his:[],tot:cfg.modo==='turnos'?m.length:Math.min(cfg.rondas,m.length),pista:0,fin:null,listo:false};
+  J={eq:cfg.equipos.map((e,i)=>({n:e.trim()||'Equipo '+(i+1),p:0,c:1})),mazo:m,modo:cfg.modo,r:0,his:[],tot:cfg.modo==='turnos'?m.length:Math.min(cfg.rondas,m.length),pista:0,fin:null,listo:false};if(LINEA&&cfg.modo==='duelo'){J.viva=true;J.v={w:'',q:null,x:[]}}
   const nr=cfg.modo==='turnos'?J.tot/J.eq.length:J.tot;if(nr<cfg.rondas)avisa(`Con estas canciones alcanza para ${nr} ${nr===1?'ronda':'rondas'}.`);
   carga()}
 let proxima=null;
 async function carga(){
+  if(viva()){J.v={w:'',q:null,x:[]};conecta()}
   para();despierta();const yo=++cargando,viejo=actual;actual=null;oida=null;eligeCom=false;espiar=false;A.removeAttribute('src');pinta();
   let red=0,nada=0;
   while(J.mazo.length){
@@ -593,7 +606,7 @@ function sigue(){
 const doble=()=>!J.des&&J.r>=J.tot-(J.modo==='turnos'?J.eq.length:1);
 const valor=()=>J.des?1:(J.robo?1:SEGS.length-J.pista)*(doble()?2:1);
 const punteros=()=>{const m=Math.max(...J.eq.map(e=>e.p));return J.eq.map((e,i)=>i).filter(i=>J.eq[i].p===m)};
-function cierra(i){eligeCom=false;J.fin={q:i,v:i<0?0:valor()};if(i>=0)J.eq[i].p+=J.fin.v;pinta();suena(28)}
+function cierra(i){eligeCom=false;if(viva()){J.v.w='';if(i<0)J.v.q=null}J.fin={q:i,v:i<0?0:valor()};if(i>=0)J.eq[i].p+=J.fin.v;pinta();suena(28)}
 /* un punto más si también dijeron el artista */
 function artista(){const f=J.fin,x=doble()?2:1;f.art=!f.art;const d=f.art?x:-x;f.v+=d;J.eq[f.q].p+=d;pinta();app.firstChild.classList.add('quieto')}
 function desempata(){
@@ -601,6 +614,99 @@ function desempata(){
   if(!m.length)m=mezcla(base().filter(activa));if(!m.length)return avisa('No hay canciones activas para desempatar.');
   Object.assign(J,{des:e,mazo:m.slice(0,30),pista:0,fin:null,robo:false,listo:false});vista='juego';carga();scrollTo(0,0)}
 let av=0;function avisa(t){const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(av);av=setTimeout(()=>a.hidden=true,3200)}
+
+/* ---------- sala: cada uno aprieta desde su celular ---------- */
+/* dirección de la base de datos de Firebase. Vacía: el enfrentamiento se juega como antes, con un solo celular */
+const LINEA='';
+const dir=(p,q='')=>LINEA.replace(/\/*(\?.*)?$/,(_,x)=>`/salas/${p}.json`+(x?x+(q&&'&'+q):q&&'?'+q));
+/* va todo por POST simple: así el navegador no manda un pedido de permiso antes de cada toque */
+const manda=async(p,v,que='PUT')=>{const r=await fetch(dir(p,'x-http-method-override='+que),{method:'POST',body:JSON.stringify(v),keepalive:true});if(!r.ok)throw Object.assign(Error(r.status),{no:r.status===401||r.status===403});return r};
+/* sigue en vivo todo lo que pasa en la sala; si se corta, se vuelve a enganchar y recibe todo de nuevo */
+function canal(c,al){
+  let es,d=null,fin=false,re=0;
+  const pon=(ruta,v)=>{const k=ruta.split('/').filter(Boolean);if(!k.length){d=v;return}
+    d=d||{};let o=d;for(const x of k.slice(0,-1))o=o[x]&&typeof o[x]==='object'?o[x]:o[x]={};const u=k[k.length-1];v===null?delete o[u]:o[u]=v};
+  const abre=()=>{clearTimeout(re);es?.close();if(fin)return;es=new EventSource(dir(c));const yo=es;
+    es.addEventListener('put',e=>{if(yo!==es||fin)return;const x=JSON.parse(e.data);pon(x.path,x.data);al(d,true)});
+    es.addEventListener('patch',e=>{if(yo!==es||fin)return;const x=JSON.parse(e.data);for(const[k,v]of Object.entries(x.data))pon(x.path+'/'+k,v);al(d,true)});
+    es.onerror=()=>{if(yo!==es||fin)return;al(d,false);if(es.readyState===2){clearTimeout(re);re=setTimeout(abre,2000)}}};
+  const vuelve=()=>{if(!document.hidden)abre()};
+  document.addEventListener('visibilitychange',vuelve);addEventListener('online',vuelve);abre();
+  return()=>{fin=true;clearTimeout(re);es.close();document.removeEventListener('visibilitychange',vuelve);removeEventListener('online',vuelve)}}
+
+/* el presentador */
+let S=null, cortado=false;/* S={c:código,d:lo que hay en la sala,cierra} */
+const jugadores=i=>Object.entries(S?.d?.j||{}).filter(([,x])=>i===undefined||x.e===i).sort((a,b)=>a[1].n.localeCompare(b[1].n,'es'));
+const viva=()=>!!(J&&J.viva);
+const link=()=>location.origin+location.pathname+'?sala='+S.c;
+async function abreSala(){
+  if(S)return true;
+  const v=lee('sala',null);let c=null;
+  if(v&&Date.now()-v.t<36e6){const r=await fetch(dir(v.c+'/t'));if(!r.ok)throw Error(r.status);if(await r.json())c=v.c}
+  if(!c){for(let i=0;i<12&&!c;i++){const x=String(1000+Math.random()*9000|0);
+      try{await manda(x,{t:{'.sv':'timestamp'},e:'{"f":"lobby"}'});c=x}catch(e){if(!e.no)throw e}}
+    if(!c)throw Error('sin código');graba('sala',{c,t:Date.now()})}
+  if(S)return true;
+  S={c,d:null};S.cierra=canal(c,(d,bien)=>{
+    if(!bien){if(!cortado&&!document.hidden){cortado=true;avisa('Se cortó la conexión con los celulares. Reconectando…')}return}
+    cortado=false;const g=JSON.stringify(d?.j),nuevo=g!==S.g;S.g=g;S.d=d;
+    if(d===null)return seFue();
+    if(!mira()&&nuevo&&(vista==='sala'||vista==='juego'&&viva()))pinta()});
+  return true}
+/* alguien borró la sala o venció: se arma otra */
+function seFue(){S.cierra();S=null;ultimo='';graba('sala',null);if(vista==='sala'||vista==='juego'&&viva())conecta(()=>avisa('La sala se cerró. El código nuevo es '+S.c+'.'))}
+let conectando=false;
+async function conecta(ok){if(S||conectando)return;conectando=true;try{await abreSala();conectando=false;pinta();ok?.()}
+  catch{conectando=false;if(vista==='sala'){sinSala=true;pinta()}else if(vista==='juego'&&viva())setTimeout(()=>conecta(ok),3000)}}
+let sinSala=false;
+/* J.v={w:turno de pulsador abierto o '',q:quién lo ganó,x:equipos que ya le erraron en este tramo} */
+const afuera=()=>J.eq.map((e,i)=>i).filter(i=>J.des&&!J.des.includes(i)||J.v.x.includes(i));
+const pueden=()=>J.eq.map((e,i)=>i).filter(i=>!afuera().includes(i)&&jugadores(i).length);
+const abreV=()=>{J.v.q=null;J.v.w=pueden().length?Date.now().toString(36):''};
+const quien=()=>J.v.q;
+function mira(){
+  if(vista!=='juego'||!viva()||J.fin||J.listo||!J.v.w)return false;
+  const k=S.d.p?.[J.v.w];if(!k)return false;const x=S.d.j?.[k];
+  if(!x||afuera().includes(x.e)||!J.eq[x.e]){abreV();pinta();return true}
+  J.v.q={k,n:x.n,e:x.e};J.v.w='';para();timbre();pinta();return true}
+function timbre(){if(!CTX||CTX.state!=='running')return;const o=CTX.createOscillator(),g=CTX.createGain(),t=CTX.currentTime;o.type='square';o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(CTX.destination);o.start(t);o.stop(t+.33)}
+/* lo que ven los celulares. El tema va recién con la respuesta */
+function estado(){
+  const eq=(vista==='juego'&&viva()?J.eq.map(e=>e.n):nombres()),e={f:'pausa',eq};
+  if(vista==='sala')e.f='lobby';
+  else if(vista==='juego'&&viva()){
+    e.pt=J.eq.map(x=>x.p);e.r=J.des?'Desempate':`Ronda ${J.r+1} de ${J.tot}`+(doble()?' · Vale doble':'');
+    if(J.listo)e.f='fin';
+    else if(J.fin){e.f='resp';e.g=J.fin.q;e.gv=J.fin.v;const c=J.mazo[0];e.t=c?.t||'';e.a=c?.a||'';e.i=actual?.img||''}
+    else{e.f='juego';e.v=valor();e.x=afuera();if(J.v.q)e.q=J.v.q.k,e.qn=J.v.q.n,e.qe=J.v.q.e}}
+  return JSON.stringify(e)}
+let ultimo='', enviando=false;
+async function publica(){
+  if(!S||enviando)return;enviando=true;
+  while(S){const e=estado(),w=vista==='juego'&&viva()&&!J.fin&&!J.listo?J.v.w:'',k=S.c+w+e;if(k===ultimo)break;
+    try{await manda(S.c,{e,w},'PATCH');ultimo=k}catch{await new Promise(r=>setTimeout(r,1200))}}
+  enviando=false}
+const nombres=()=>cfg.equipos.map((e,i)=>e.trim()||'Equipo '+(i+1));
+
+/* cada jugador */
+let P=null;/* P={c,d,cierra,va:turno en el que apretó} */
+const yo=lee('yo',null)||{id:Math.random().toString(36).slice(2,12),n:'',c:''};
+const E=()=>{try{return JSON.parse(P.d.e)}catch{return{f:'pausa'}}};
+function entraA(c){
+  P?.cierra();P={c,d:undefined};const x=P;yo.c=c;graba('yo',yo);
+  let ab='';P.cierra=canal(c,(d,bien)=>{if(P!==x)return;
+    if(!bien){if(d===null&&x.d===undefined&&!x.mal){x.mal=true;avisa('Sin conexión, reintentando…')}return}
+    const antes=x.d;x.d=d;if(d===null){sale();avisa(antes?'La partida terminó.':'No hay ninguna sala con ese código.');return}
+    if(d.w&&d.w!==ab){ab=d.w;fetch(dir(c+'/t')).catch(()=>{})}/* deja la conexión caliente para que el toque salga rápido */
+    if(vista==='jugador')pinta()});
+  /* con el código en la dirección, si recarga vuelve solo a la sala */
+  history.replaceState(null,'','?sala='+c);va('jugador');despierta()}
+function sale(){P?.cierra();P=null;history.replaceState(null,'',location.pathname);duerme();va('entrar')}
+async function tengo(){
+  if(!P?.d?.w||P.va===P.d.w||!P.d.j?.[yo.id]||E().x?.includes(P.d.j[yo.id].e)||P.d.p?.[P.d.w])return;
+  const x=P,w=P.va=P.d.w;navigator.vibrate?.(40);pinta();
+  try{await manda(x.c+'/p/'+w,yo.id)}catch(e){if(!e.no&&P===x&&P.va===w){P.va='';avisa('No salió, probá de nuevo.');pinta()}}}
+app.addEventListener('pointerdown',e=>{if(e.target.closest('#tengo'))tengo()});
 
 /* ---------- pantallas ---------- */
 const ICO={play:'<path d="M-9-14 15 0-9 14z" fill="#b9441f"/>',stop:'<path d="M-11-11h22v22h-22z" fill="#b9441f"/>'};
@@ -637,12 +743,12 @@ function inicio(){
   <div class="blq">${cfg.equipos.map((e,i)=>`<div class="par"><input id="eq${i}" data-eq="${i}" aria-label="Nombre del equipo ${i+1}" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="${esc(e)}">${cfg.equipos.length>2?`<button data-a="saca" data-i="${i}" style="flex:none" aria-label="Sacar equipo ${i+1}">Sacar</button>`:''}</div>`).join('')}
   ${cfg.equipos.length<6?'<button class="liso" style="min-height:44px;margin:-12px 0" data-a="suma">Agregar equipo</button>':''}</div>
   <div class="blq" style="gap:10px"><div class="par">${[['duelo','Enfrentamiento'],['turnos','Por turnos']].map(([k,t])=>`<button data-a="modo" data-i="${k}" aria-pressed="${cfg.modo===k}" class="${cfg.modo===k?'on':''}">${t}</button>`).join('')}</div>
-  <p style="text-align:center;font-size:15px">${cfg.modo==='turnos'?'Cada equipo adivina solo y todos juegan el mismo género. Si no la saca, los demás se la pueden robar.':'Suena para todos. El primer equipo que la saca se lleva los puntos.'}</p></div>
+  <p style="text-align:center;font-size:15px">${cfg.modo==='turnos'?'Cada equipo adivina solo y todos juegan el mismo género. Si no la saca, los demás se la pueden robar.':LINEA?'Cada uno con su celular: el primero que aprieta, contesta.':'Suena para todos. El primer equipo que la saca se lleva los puntos.'}</p></div>
   <div><h2 style="text-align:center"><output id="nr" for="ron">${txtRondas()}</output></h2>
   <input type="range" id="ron" min="1" max="30" value="${cfg.rondas}" aria-label="Cantidad de rondas">
   <div class="esc" aria-hidden="true"><div class="rayas"></div>${[1,10,20,30].map(v=>`<span style="left:calc(15px + (100% - 30px)*${(v-1)/29})">${v}</span>`).join('')}</div></div>
   ${J&&!J.listo?`<button class="go" data-a="retoma">Seguir la partida (${J.des?'desempate':'ronda '+(J.modo==='turnos'?(J.r/J.eq.length|0)+1:J.r+1)})</button><button data-a="empieza">Empezar una nueva</button>`:'<button class="go" data-a="empieza">Empezar</button>'}
-  <div class="par"><button data-a="elegir">Géneros: ${esc(txtGen())}</button><button data-a="lista">Ver canciones</button></div>`)}
+  <div class="par"><button data-a="elegir">Géneros: ${esc(txtGen())}</button><button data-a="lista">Ver canciones</button></div>${LINEA?'<button class="liso" style="min-height:44px;margin:-12px 0 -22px" data-a="entrar">Entrar a una sala con código</button>':''}`)}
 let filtro='';
 function filas(){const f=plano(filtro),b=base().filter(c=>!f||plano(c.t+' '+c.a).includes(f));
   const gs=[...Object.keys(GENEROS),'Variado'];b.forEach(c=>gs.includes(genero(c))||gs.push(genero(c)));
@@ -673,13 +779,15 @@ function juego(){
    <button class="go" ${g&&!J.des?'':'style="margin-top:auto"'} data-a="sigue">${ult?'Ver el resultado':T?'Turno de '+esc(J.eq[(q+1)%n].n):J.des?'Otra para desempatar':'Siguiente canción'}</button><button class="liso" data-a="corrige">Me equivoqué, volver atrás</button>`)}
   const quienes=J.eq.map((e,i)=>i).filter(i=>J.des?J.des.includes(i):T?(R?i!==q:i===q):true);
   const hayCom=T&&tieneCom(q);
-  marco(`<div class="vidrio"><div class="disp">${T?`<span class="info">${ronda} · ${esc(cat)}</span><span class="gr">${R?'¿Quién la roba?':'Turno de '+esc(J.eq[q].n)}</span>`:`<span class="info">${ronda}</span>`}${tabla()}</div>
-  <button id="disco" ${T?'style="--x:525px"':''} data-a="play" ${actual?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
+  const Q=viva()?quien():null;
+  marco(`<div class="vidrio"><div class="disp">${T?`<span class="info">${ronda} · ${esc(cat)}</span><span class="gr">${R?'¿Quién la roba?':'Turno de '+esc(J.eq[q].n)}</span>`:`<span class="info">${ronda}${viva()&&S?' · Código '+S.c:''}</span>`}${tabla()}</div>
+  <button id="disco" ${T?'style="--x:525px"':''} data-a="play" ${actual&&!Q?'':'disabled'} aria-label="Reproducir o parar">${disco(J.pista,actual===null?'Busca…':actual===false?'Sin red':'')}</button>`+
   (actual===false?`</div><p style="text-align:center;font-weight:500">No pude conectarme al catálogo de música. Si lo abriste desde la vista previa del chat, ahí la música no funciona: abrilo en el navegador.</p><button class="go" data-a="reintenta">Probar de nuevo</button>`:
   `<div class="leds" role="img" aria-label="Pista ${J.pista+1} de 5">${SEGS.map((x,i)=>`<div class="${i<J.pista?'ya':i===J.pista?'hoy':''}"><i></i>${x} s</div>`).join('')}</div></div>
-   <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:eligeCom?'¿Usan el comodín para cambiar la canción?':R?`El primero que la saca se lleva ${pts(v)}`:J.des?'El primero que la saca gana':T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
-   <div class="eqs">${quienes.map(i=>`<button data-a="${eligeCom?'usacom':'gano'}" data-i="${i}" ${no}>${T&&eligeCom?'Cambiar la canción':T&&!R?'¡La sacaron!':esc(J.eq[i].n)}</button>`).join('')}</div>
-   ${eligeCom?'<button class="go" data-a="comodin">No usar comodín</button>':`<div class="par">${R||J.pista?`<button data-a="atras" class="vuelve" aria-label="${R?'Volver al turno':`Volver a ${SEGS[J.pista-1]} s`}">Volver</button>`:''}<button class="go" data-a="mas" ${no}>${T&&!R?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:T&&!R?'que la roben':'mostrar la respuesta'}</button></div>`}
+   <p style="text-align:center;font-weight:500">${espiar&&c?`<b>${esc(c.t)}</b>, ${esc(c.a)}`:viva()?Q?`Contesta ${esc(J.eq[Q.e].n)}. Vale ${pts(v)}`:J.v.w?`El primero que aprieta, contesta. Vale ${pts(v)}`:pueden().length?'Tocá el disco: los botones se prenden con la música':J.v.x.length?'Ya probaron todos en este tramo':'No hay nadie conectado':eligeCom?'¿Usan el comodín para cambiar la canción?':R?`El primero que la saca se lleva ${pts(v)}`:J.des?'El primero que la saca gana':T?`¿La sacaron? Vale ${pts(v)}`:`¿Quién la sacó? Vale ${pts(v)}`}</p>
+   ${Q?`<p style="text-align:center;font:400 28px/1.1 'Paytone One',sans-serif;color:var(--naranja);overflow-wrap:anywhere">¡La tiene ${esc(Q.n)}!</p><div class="eqs"><button class="go" data-a="bien">Está bien</button><button data-a="mal">Está mal</button></div>`:''}
+   ${viva()?'':`<div class="eqs">${quienes.map(i=>`<button data-a="${eligeCom?'usacom':'gano'}" data-i="${i}" ${no}>${T&&eligeCom?'Cambiar la canción':T&&!R?'¡La sacaron!':esc(J.eq[i].n)}</button>`).join('')}</div>`}
+   ${Q?'':eligeCom?'<button class="go" data-a="comodin">No usar comodín</button>':`<div class="par">${R||J.pista?`<button data-a="atras" class="vuelve" aria-label="${R?'Volver al turno':`Volver a ${SEGS[J.pista-1]} s`}">Volver</button>`:''}<button class="go" data-a="mas" ${no}>${T&&!R?'No':'Nadie'}: ${J.pista<4?`escuchar ${SEGS[J.pista+1]} segundos`:T&&!R?'que la roben':'mostrar la respuesta'}</button></div>`}
    <div class="par chico"><button data-a="espia" ${no}>${espiar?'Tapar respuesta':'Ver respuesta'}</button>${R?'':!T?`<button data-a="saltea" ${no}>Saltear canción</button>`:`<button data-a="comodin" ${actual&&hayCom?'':'disabled'}>${hayCom?'Comodín: otro tema':'Comodín usado'}</button>`}<button data-a="salir">Salir</button></div>`)+
   (actual===false?'<button class="liso" data-a="salir">Salir de la partida</button>':''))}
 const papeles=()=>Array.from({length:26},(_,i)=>`<i class="papel" style="left:${(i*37+11)%100}%;background:${['#ffb03d','#d9602f','#2f8f97','#ffeccb'][i%4]};--dx:${(i*53)%120-60}px;--r:${(i*97)%540-270}deg;animation-delay:${(i*7%13)*.09}s"></i>`).join('');
@@ -687,26 +795,60 @@ function final(){
   duerme();const o=[...J.eq].sort((a,b)=>b.p-a.p),emp=o.filter(e=>e.p===o[0].p),h=J.his||[];
   marco(`<div class="vidrio final">${emp.length>1?'<div class="oro plata"><b>EMPATE</b></div>':papeles()+'<div class="oro"><b>DISCO</b><b>DE ORO</b></div>'}<div class="gano">${emp.length>1?`<h1>¡Empate!</h1><p>${emp.map(e=>esc(e.n)).join(', ').replace(/, ([^,]*)$/,' y $1')}</p>`:`<p>Ganó</p><h1>${esc(o[0].n)}</h1>`}</div>
   <div class="disp" style="display:grid;gap:10px">${o.map(e=>`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:22px"><span style="overflow-wrap:anywhere">${esc(e.n)}</span><span>${seg(e.p)}</span></div>`).join('')}</div></div>
-  ${emp.length>1?'<button class="go" data-a="desempata">Jugar el desempate</button><button data-a="empieza">Revancha</button>':'<button class="go" data-a="empieza">Revancha</button>'}<button data-a="inicio">Cambiar equipos</button>
+  ${emp.length>1?'<button class="go" data-a="desempata">Jugar el desempate</button><button data-a="'+(viva()?'larga':'empieza')+'">Revancha</button>':'<button class="go" data-a="'+(viva()?'larga':'empieza')+'">Revancha</button>'}<button data-a="inicio">Cambiar equipos</button>
   ${h.length?`<h2 style="margin-top:8px">Lo que sonó</h2><ul class="sono">${h.map(x=>`<li><span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span><span>${x.q<0?'Nadie':esc(J.eq[x.q].n)+'<br>'+pts(x.v)}</span></li>`).join('')}</ul>`:''}`)}
+const listaGente=(eq,de,m=-1)=>`<div class="gente">${eq.map((n,i)=>{const l=de(i);return`<div><b>${esc(n)}</b>${l.length?l.map(x=>esc(x)).join(', '):'<span style="opacity:.7">Todavía nadie</span>'}</div>`}).join('')}</div>`;
+function sala(){
+  const n=jugadores().filter(([,x])=>x.e<cfg.equipos.length).length,eq=nombres();
+  marco(`<div class="vidrio"><div class="disp"><span class="info">Código para entrar</span><div class="cod" ${S?`aria-label="${S.c}"`:''}>${S?S.c:'----'}</div>
+  <span class="info">${S?'Se entra desde '+esc(location.host+location.pathname.replace(/index\.html$|\/$/,'')):sinSala?'No pude abrir la sala':'Abriendo la sala…'}</span></div></div>
+  ${sinSala?'<p style="text-align:center;font-weight:500">Fijate que tengas internet.</p><button class="go" data-a="empieza">Probar de nuevo</button>':`<button data-a="comparte" ${S?'':'disabled'}>Compartir el link</button>
+  <p style="text-align:center;font-size:15px">Cada uno entra con su celular y elige equipo. Vos sos quien presenta: pasás la música y decís si está bien.</p>
+  ${listaGente(eq,i=>jugadores(i).map(([,x])=>x.n))}`}
+  ${sinSala?'':`<button class="go" style="margin-top:auto" data-a="larga" ${n?'':'disabled'}>${n?`Arrancar con ${n} ${n===1?'jugador':'jugadores'}`:'Esperando jugadores'}</button>`}<button class="liso" data-a="inicio">Volver</button>`)}
+function entrar(){
+  marco(`<div class="vidrio">${vus}<h1>¡La tengo!</h1></div>
+  <div class="blq"><label for="cs"><b>Código de la sala</b></label><input id="cs" inputmode="numeric" maxlength="4" autocomplete="off" enterkeyhint="next" value="${esc(yo.c)}">
+  <label for="cn"><b>Tu nombre</b></label><input id="cn" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="go" value="${esc(yo.n)}"></div>
+  <button class="go" data-a="une">Entrar</button><button class="liso" data-a="inicio">Quiero presentar yo</button>`)}
+function jugador(){
+  if(!P?.d)return marco('<p style="text-align:center;margin:auto;font-weight:500">Entrando a la sala…</p><button class="liso" data-a="sale">Volver</button>');
+  const e=E(),eq=e.eq||[],y=P.d.j?.[yo.id],m=y&&eq[y.e]!==undefined?y.e:-1,gente=i=>Object.values(P.d.j||{}).filter(x=>x.e===i).map(x=>x.n).sort((a,b)=>a.localeCompare(b,'es'));
+  if(m<0||P.elige)return marco(`<h1>Hola, ${esc(yo.n)}</h1><p style="text-align:center">¿En qué equipo jugás?</p><div class="blq">${eq.map((n,i)=>`<button class="${i===m?'on':''}" style="min-height:62px" data-a="equipo" data-i="${i}">${esc(n)}${gente(i).length?`<br><span style="font-weight:400;font-size:15px">${esc(gente(i).join(', '))}</span>`:''}</button>`).join('')}</div><button class="liso" data-a="sale">Salir</button>`);
+  const marca=e.pt?`<div class="marc" style="grid-template-columns:repeat(${eq.length===4?2:Math.min(eq.length,3)},1fr)">${eq.map((n,i)=>`<span class="${e.f==='resp'&&e.g===i?'gana':''}">${esc(n)}${seg(e.pt[i])}</span>`).join('')}</div>`:'';
+  const pie=`<p style="text-align:center;font-size:15px">${esc(y.n)}, ${esc(eq[m])}</p><div class="par chico"><button data-a="otroeq">Cambiar de equipo</button><button data-a="sale">Salir</button></div>`;
+  if(e.f==='lobby'||e.f==='pausa')return marco(`<div class="vidrio"><div class="disp"><span class="info">Sala ${P.c}</span><span class="gr" style="margin:6px 0 12px">${e.f==='lobby'?'Ya estás adentro. Esperá que arranque.':'Esperá, ya sigue la partida.'}</span></div>${listaGente(eq,gente)}</div><div style="margin-top:auto"></div>${pie}`);
+  if(e.f==='fin'){const max=Math.max(...e.pt),g=eq.filter((n,i)=>e.pt[i]===max);
+    return marco(`<div class="vidrio final">${g.length>1?'<div class="oro plata"><b>EMPATE</b></div>':(e.pt[m]===max?papeles():'')+'<div class="oro"><b>DISCO</b><b>DE ORO</b></div>'}<div class="gano">${g.length>1?`<h1>¡Empate!</h1><p>${esc(g.join(', '))}</p>`:`<p>${e.pt[m]===max?'¡Ganaron!':'Ganó'}</p><h1>${esc(g[0])}</h1>`}</div><div class="disp">${marca}</div></div><div style="margin-top:auto"></div>${pie}`)}
+  if(e.f==='resp')return marco(`<div class="vidrio resp"><span class="aura">${/^https:/.test(e.i)?`<img alt="" src="${esc(e.i)}" onerror="this.remove()">`:''}</span><div class="disp"><span class="info">${esc(e.r)}</span><span class="gr">${e.g<0?'Nadie la sacó':`${esc(eq[e.g])}: ${pts(e.gv)}`}</span>${marca}</div>
+    ${/^https:/.test(e.i)?`<img class="tapita" alt="Tapa del disco" src="${esc(e.i)}" onerror="this.remove()">`:''}<div class="tema"><b>${esc(e.t)}</b><span>${esc(e.a)}</span></div></div><div style="margin-top:auto"></div>${pie}`);
+  const w=P.d.w,k=e.q||w&&P.d.p?.[w],g=k&&(P.d.j?.[k]||{n:e.qn,e:e.qe}),out=e.x?.includes(m);
+  const[cl,t,s]=k===yo.id?['mio','¡Sos vos!','Decí el tema en voz alta']:g?['otro',`¡La tiene ${esc(g.n)}!`,esc(eq[g.e]||'')]:out?['','Afuera',e.r==='Desempate'?'Esta la juegan los que empataron':'Tu equipo vuelve en el próximo tramo']:w?P.va===w?['va','¡Va!','Viendo quién llegó primero']:['ya','¡La tengo!','']:['','Esperá','El botón se prende con la música'];
+  marco(`<div class="vidrio"><div class="disp"><span class="info">${esc(e.r)} · ${e.v===1?'Vale':'Valen'} ${pts(e.v)}</span>${marca}</div></div><button id="tengo" class="${cl}" data-a="tengo" aria-live="assertive">${t}${s?`<small>${s}</small>`:''}</button>${pie}`)}
 let vista='inicio';
 let pantalla='',cuando=0;
-function pinta(){if(vista==='juego')graba('juego',J);({inicio,lista,elegir,juego:()=>J.listo?final():juego()})[vista]();
+function pinta(){if(vista==='juego')graba('juego',J);({inicio,lista,elegir,sala,entrar,jugador,juego:()=>J.listo?final():juego()})[vista]();
   if(sonando&&$('#ico'))$('#ico').innerHTML=ICO.stop;if(avance)anillo();
-  const k=vista+(vista==='juego'?(J.listo?'f':J.fin?'r':'j')+J.r:'');if(k!==pantalla){pantalla=k;cuando=Date.now()}if(Date.now()-cuando<120)app.firstChild.classList.add('entra');
-  void app.offsetWidth}
+  const k=vista+(vista==='jugador'&&P?.d?E().f+(E().r||''):'')+(vista==='juego'?(J.listo?'f':J.fin?'r':'j')+J.r:'');if(k!==pantalla){pantalla=k;cuando=Date.now()}if(Date.now()-cuando<120)app.firstChild.classList.add('entra');
+  void app.offsetWidth;publica()}
 const va=v=>{vista=v;pinta();scrollTo(0,0)};
 const guarda=()=>{graba('cfg',cfg);const y=scrollY;pinta();scrollTo(0,y)};
 const AC={
- empieza(){vista='juego';empieza();if(!J||!J.mazo.length)va('inicio');scrollTo(0,0)},
+ empieza(){if(LINEA&&cfg.modo==='duelo'){if(!nl())return avisa('No hay canciones suficientes. Sumá géneros o prendé más en la lista.');sinSala=false;va('sala');despierta();return conecta()}AC.larga()},
+ larga(){vista='juego';empieza();if(!J||!J.mazo.length)va('inicio');scrollTo(0,0)},
+ comparte(){const d={title:'¡La tengo!',text:`Entrá a jugar a ¡La tengo! Código: ${S.c}`,url:link()};if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard.writeText(d.text+' '+d.url).then(()=>avisa('Link copiado.'),()=>avisa(d.url))},
+ entrar(){va('entrar')},une(){const c=$('#cs').value.trim(),n=$('#cn').value.trim();if(!/^\d{4}$/.test(c))return avisa('El código son 4 números.');if(!n)return avisa('Poné tu nombre.');yo.n=n;entraA(c)},
+ async equipo(i){const x=P;try{await manda(x.c+'/j/'+yo.id,{n:yo.n,e:+i});x.elige=false;if(P===x)pinta()}catch{avisa('No pude entrar, probá de nuevo.')}},otroeq(){P.elige=true;pinta()},
+ sale(){if(P?.d?.j?.[yo.id])manda(P.c+'/j/'+yo.id,null).catch(()=>{});sale()},tengo,
+ bien(){cierra(quien().e)},mal(){J.v.x.push(quien().e);abreV();pinta();if(J.v.w)suena(SEGS[J.pista])},
  retoma(){vista='juego';J.fin?sigue():carga()},
  inicio(){para();va('inicio')},salir(){para();duerme();cargando++;va('inicio')},lista(){va('lista')},
  suma(){let k=1;while(cfg.equipos.includes('Equipo '+k))k++;cfg.equipos.push('Equipo '+k);guarda()},saca(i){cfg.equipos.splice(i,1);guarda()},
  modo(i){cfg.modo=i;guarda()},
- play(){sonando?para():suena(J.fin?28:SEGS[J.pista])},
- mas(){if(J.pista<4){J.pista++;pinta();suena(SEGS[J.pista])}else if(porTurno()&&!J.robo){J.robo=true;eligeCom=false;pinta()}else cierra(-1)},
+ play(){if(sonando)return para();if(viva()&&!J.fin&&!J.v.w){abreV();pinta()}suena(J.fin?28:SEGS[J.pista])},
+ mas(){if(J.pista<4){J.pista++;if(viva()){J.v.x=[];abreV()}pinta();suena(SEGS[J.pista])}else if(porTurno()&&!J.robo){J.robo=true;eligeCom=false;pinta()}else cierra(-1)},
  gano(i){cierra(+i)},corrige(){para();if(J.fin.q>=0)J.eq[J.fin.q].p-=J.fin.v;J.fin=null;pinta()},
- oir,saltea,sigue,artista,desempata,reintenta:carga,atras(){para();if(J.robo)J.robo=false;else if(J.pista)J.pista--;pinta()},
+ oir,saltea,sigue,artista,desempata,reintenta:carga,atras(){para();if(J.robo)J.robo=false;else if(J.pista)J.pista--;if(viva())J.v={w:'',q:null,x:[]};pinta()},
  comodin(){eligeCom=!eligeCom;pinta()},usacom(i){usaCom(+i)},
  elegir(){va('elegir')},genero(g){cfg.sin.includes(g)?cfg.sin.splice(cfg.sin.indexOf(g),1):cfg.sin.push(g);guarda()},
  todosg(){cfg.sin=[];guarda()},nadag(){cfg.sin=generos().map(x=>x.g);guarda()},espia(){espiar=!espiar;pinta()},
@@ -721,12 +863,14 @@ const AC={
   try{await navigator.clipboard.writeText(t);avisa('Copiado. Ya lo podés pegar en el chat.')}catch{avisa('No pude copiar desde este navegador.')}}
 };
 /* un doble toque sin querer no puede avanzar dos pasos */
-const FRENO=350, PASOS=new Set(['empieza','retoma','mas','gano','sigue','saltea','usacom','atras','corrige','desempata','artista']);let paso=0;
+const FRENO=350, PASOS=new Set(['empieza','larga','bien','mal','retoma','mas','gano','sigue','saltea','usacom','atras','corrige','desempata','artista']);let paso=0;
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(PASOS.has(b.dataset.a)){if(Date.now()-paso<FRENO)return;paso=Date.now()}if(b.closest('label,summary'))e.preventDefault();AC[b.dataset.a](b.dataset.i)}});
 app.addEventListener('input',e=>{const x=e.target;if(x.dataset.eq){cfg.equipos[x.dataset.eq]=x.value;graba('cfg',cfg)}if(x.id==='ron'){cfg.rondas=+x.value;$('#nr').textContent=txtRondas();graba('cfg',cfg)}if(x.id==='fil'){filtro=x.value;refila()}});
 app.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){e.target.checked?fuera.delete(c):fuera.add(c);graba('fuera',[...fuera]);cuenta()}});
 app.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g&&!filtro)e.target.open?abiertos.add(g):abiertos.delete(g)},true);
-pinta();
+/* con el link se entra directo a la sala; si ya estaba adentro, vuelve a su lugar */
+const pide1=LINEA&&/^\d{4}$/.exec(new URLSearchParams(location.search).get('sala')||'')?.[0];
+if(pide1){if(yo.c===pide1&&yo.n)entraA(pide1);else{yo.c=pide1;va('entrar')}}else pinta();
 /* el celular guarda la versión vieja: si hay una más nueva publicada, la abre (solo desde el inicio, nunca en una partida) */
 const CODIGO=[document.currentScript.textContent,$('style').textContent];
 async function actualiza(){
