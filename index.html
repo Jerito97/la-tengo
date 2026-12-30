@@ -617,7 +617,7 @@ let av=0;function avisa(t){const a=$('#aviso');a.textContent=t;a.hidden=false;cl
 
 /* ---------- sala: cada uno aprieta desde su celular ---------- */
 /* dirección de la base de datos de Firebase. Vacía: el enfrentamiento se juega como antes, con un solo celular */
-const LINEA='';
+const LINEA='https://la-tengo-8ec42-default-rtdb.firebaseio.com';
 const dir=(p,q='')=>LINEA.replace(/\/*(\?.*)?$/,(_,x)=>`/salas/${p}.json`+(x?x+(q&&'&'+q):q&&'?'+q));
 /* va todo por POST simple: así el navegador no manda un pedido de permiso antes de cada toque */
 const manda=async(p,v,que='PUT')=>{const r=await fetch(dir(p,'x-http-method-override='+que),{method:'POST',body:JSON.stringify(v),keepalive:true});if(!r.ok)throw Object.assign(Error(r.status),{no:r.status===401||r.status===403});return r};
